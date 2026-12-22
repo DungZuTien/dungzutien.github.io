@@ -22,6 +22,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 @media(max-width:600px){#loc table{min-width:0;width:100%}#loc th,#loc td{padding-inline:5px;font-size:14.5px}#loc th:first-child,#loc td:first-child{padding-left:0}#loc .pill{white-space:normal;font-size:12px;line-height:1.35;padding:3px 7px;display:inline-block}#loc td{padding-block:7px}}
 .br i{font-style:normal;color:#1fc98a}
 #ed{border:1px solid var(--ink);border-radius:8px;padding:16px 18px;margin:0 0 12px}#ed[hidden],#cm[hidden]{display:none}#ed h2{font-size:19px}.eh p{margin:4px 0 12px;font-size:14px;color:var(--mute)}.eg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 22px}#ed fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px;min-width:0}#ed legend{font-weight:700;font-size:14.5px;padding:0;margin-bottom:6px}#ed select,#ed input,#ed textarea{border:1px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);font-size:16px;padding:0 10px;height:44px;width:100%}#ed select{flex:1 1 100%}#ed fieldset label{flex:1 1 0;min-width:0;font-size:13px}#ed input:disabled{opacity:.45}.en{display:block;margin-top:12px;font-size:14px}#ed textarea{height:auto;padding:9px 10px;resize:vertical;display:block;margin-top:4px}.eb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}#em{font-size:14px;font-weight:600}#cm{border-radius:8px;background:var(--emt);padding:12px 16px;margin:0 0 12px;font-size:15px;white-space:pre-line;overflow-wrap:anywhere}@media(max-width:760px){.eg{grid-template-columns:minmax(0,1fr)}}
+#all{border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:0 0 12px}#all[hidden]{display:none}.ab,#as2{display:flex;flex-wrap:wrap;gap:8px}#aq{flex:1 1 240px;height:44px;border:1px solid var(--ink);border-radius:6px;padding:0 12px;background:var(--bg);color:var(--ink);font-size:16px}#an2{margin:10px 0;font-size:14px;color:var(--mute)}#ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 18px;max-height:340px;overflow-y:auto}#ag button{display:flex;gap:10px;align-items:baseline;min-height:44px;width:100%;padding:8px 2px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);text-align:left;font-size:14px;cursor:pointer;min-width:0}#ag b{flex:none;min-width:46px}#ag span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mute);font-size:13px}
 </style></head><body>
 <style>
 header{background:#0b0f0d;color:#fff}header .w{display:flex;align-items:center;gap:8px 28px;flex-wrap:wrap;padding-block:10px}
@@ -54,8 +55,9 @@ a.go{color:#04140d}</style>
 <div class="ln"><div class="w sec"><h2>Mới bắt đầu? Học từ đây</h2><div class="lk" id="lb"></div><a class="b dk" href="#hoc" style="margin-top:22px">Xem tất cả bài học</a></div></div>
 <div class="w sec"><h2>Cách trang này đọc thị trường</h2><div class="mt4"><div><h3>Khối lượng</h3><p>So với trung bình 20 phiên để biết nhịp giá có nhiều người tham gia hay không.</p></div><div><h3>Vùng giá</h3><p>Mỗi mã có vùng rủi ro. Vùng tiềm năng chỉ hiện khi giá không còn rơi.</p></div><div><h3>Vạch cảnh báo</h3><p>Mỗi vùng tiềm năng đi kèm một vạch vàng. Giá xuống dưới vạch đó thì nhận định không còn đúng.</p></div><div><h3>Tiền nhàn rỗi</h3><p>Chỉ dùng số tiền mất đi cũng không ảnh hưởng cuộc sống, và không dồn vào một mã.</p></div></div></div></section>
 <main class="w" id="bieudo">
-<div class="bar"><form id="f"><input id="sym" aria-label="Mã chứng khoán" placeholder="VD: FPT" maxlength="10" autocomplete="off"><button class="b go">Xem</button></form>
+<div class="bar"><form id="f"><input id="sym" aria-label="Mã chứng khoán" placeholder="VD: FPT" maxlength="10" autocomplete="off" list="dl"><datalist id="dl"></datalist><button class="b go">Xem</button></form><button class="b" id="al" type="button" aria-expanded="false" aria-controls="all" hidden>Tất cả mã</button>
 <div id="tfs"></div><div id="tgs"></div></div><div id="fm" class="fm" role="status"></div>
+<section id="all" hidden><div class="ab"><input id="aq" placeholder="Gõ mã hoặc tên công ty" aria-label="Tìm mã hoặc tên công ty" autocomplete="off"><div id="as2" role="group" aria-label="Chọn sàn"></div></div><p id="an2" role="status"></p><div id="ag"></div></section>
 <form id="ed" hidden><div class="eh"><h2 id="eh"></h2><p>Kéo vùng màu hoặc vạch vàng ngay trên biểu đồ, hoặc nhập giá bên dưới. Đường vẽ trong lúc này cũng hiện cho người xem.</p></div>
 <div class="eg"><fieldset><legend>Vùng tiềm năng</legend><select id="mb" aria-label="Cách đặt vùng tiềm năng"><option value="">Theo máy</option><option value="m">Sửa tay</option><option value="x">Ẩn</option></select><label>Từ<input id="b0" inputmode="decimal" autocomplete="off"></label><label>Đến<input id="b1" inputmode="decimal" autocomplete="off"></label></fieldset>
 <fieldset><legend>Vùng rủi ro</legend><select id="ms" aria-label="Cách đặt vùng rủi ro"><option value="">Theo máy</option><option value="m">Sửa tay</option><option value="x">Ẩn</option></select><label>Từ<input id="s0" inputmode="decimal" autocomplete="off"></label><label>Đến<input id="s1" inputmode="decimal" autocomplete="off"></label></fieldset>
@@ -97,7 +99,7 @@ a.go{color:#04140d}</style>
 <section class="w sec" id="loc"><h2>Cổ phiếu tiềm năng</h2><p>Bấm vào một mã để mở biểu đồ. Bấm tên cột để sắp xếp.</p>
 <div class="scroll"><table id="tb"><thead><tr id="th"></tr></thead><tbody id="bd"></tbody></table></div>
 <div id="lk" hidden><b id="lt"></b><a class="b go" href="#taikhoan">Tạo tài khoản</a></div>
-<p>Danh sách chọn ngày 22/12/2026. Giá và các vùng tính theo giá đóng cửa 21/12.</p>
+<p id="ln">Danh sách chọn ngày 22/12/2026. Giá và các vùng tính theo giá đóng cửa 21/12.</p>
 <p>Cách tính vùng: khi giá đi ngang, vùng tiềm năng là một phần tư dưới, vùng rủi ro là một phần tư trên. Khi giá đã vượt lên, vùng tiềm năng là cạnh vừa vượt qua. Khi giá đã rơi xuống thì không có vùng tiềm năng, chỉ có vùng rủi ro ở cạnh vừa thủng. Nếu giá giảm đều mà chưa đi ngang, vùng rủi ro nằm quanh giá trung bình 20 phiên.</p></section>
 <style>.sec{padding-block:clamp(40px,5vw,68px)}</style>
 <style>
@@ -133,7 +135,7 @@ a.go{color:#04140d}</style>
 <style>
 footer{background:#0b0f0d;color:#fff;padding-block:28px;font-size:14px}footer p{max-width:85ch}footer p+p{margin-top:8px;color:#b7c4bd}
 </style>
-<footer><div class="w"><p style="margin-bottom:14px"><b style="font-size:20px">DungZuTien</b></p><p>Vùng gom hàng và xả hàng do máy khoanh theo giá và khối lượng. Vùng có thể đổi khi có phiên mới, và người khác có thể đọc khác.</p><p>Vùng tiềm năng, vùng rủi ro và danh sách cổ phiếu là kết quả của quy tắc tính sẵn, hoặc do chủ trang chỉnh tay ở một số mã. Kết quả chưa xét tình hình riêng của từng người. Nội dung để học và tham khảo, không phải khuyến nghị mua bán. Dữ liệu giá lấy từ API biểu đồ công khai của Entrade, có thể sai lệch hoặc trễ.</p></div></footer>
+<footer><div class="w"><p style="margin-bottom:14px"><b style="font-size:20px">DungZuTien</b></p><p>Vùng gom hàng và xả hàng do máy khoanh theo giá và khối lượng. Vùng có thể đổi khi có phiên mới, và người khác có thể đọc khác.</p><p>Vùng tiềm năng, vùng rủi ro và danh sách cổ phiếu là kết quả của quy tắc tính sẵn, hoặc do chủ trang chỉnh tay ở một số mã. Kết quả chưa xét tình hình riêng của từng người. Nội dung để học và tham khảo, không phải khuyến nghị mua bán. Dữ liệu giá lấy từ dịch vụ biểu đồ của Entrade, VPS và VNDIRECT, có thể sai lệch hoặc trễ.</p></div></footer>
 <script>
 const T=`1766368800,1766455200,1766541600,1766628000,1766714400,1766973600,1767060000,1767146400,1767578400,1767664800,1767751200,1767837600,1767924000,1768183200,1768269600,1768356000,1768442400,1768528800,1768788000,1768874400,1768960800,1769047200,1769133600,1769392800,1769479200,1769565600,1769652000,1769738400,1769997600,1770084000,1770170400,1770256800,1770343200,1770602400,1770688800,1770775200,1770861600,1770948000,1771812000,1771898400,1771984800,1772071200,1772157600,1772416800,1772503200,1772589600,1772676000,1772762400,1773021600,1773108000,1773194400,1773280800,1773367200,1773626400,1773712800,1773799200,1773885600,1773972000,1774231200,1774317600,1774404000,1774490400,1774576800,1774836000,1774922400,1775008800,1775095200,1775181600,1775440800,1775527200,1775613600,1775700000,1775786400,1776045600,1776132000,1776218400,1776304800,1776391200,1776650400,1776736800,1776823200,1776909600,1776996000,1777341600,1777428000,1777860000,1777946400,1778032800,1778119200,1778205600,1778464800,1778551200,1778637600,1778724000,1778810400,1779069600,1779156000,1779242400,1779328800,1779415200,1779674400,1779760800,1779847200,1779933600,1780020000,1780279200,1780365600,1780452000,1780538400,1780624800,1780884000,1780970400,1781056800,1781143200,1781229600,1781488800,1781575200,1781661600,1781748000,1781834400,1782093600,1782180000,1782266400,1782352800,1782439200,1782698400,1782784800,1782871200,1782957600,1783044000,1783303200,1783389600,1783476000,1783562400,1783648800,1783908000,1783994400,1784080800,1784167200,1784253600,1784512800,1784599200,1784685600,1784772000,1784858400,1785117600,1785204000,1785290400,1785376800,1785463200,1785722400,1785808800,1785895200,1785981600,1786068000,1786327200,1786413600,1786500000,1786586400,1786672800,1786932000,1787018400,1787104800,1787191200,1787277600,1787536800,1787623200,1787709600,1787796000,1787882400,1788400800,1788487200,1788746400,1788832800,1788919200,1789005600,1789092000,1789351200,1789437600,1789524000,1789610400,1789696800,1789956000,1790042400,1790128800,1790215200,1790301600,1790560800,1790647200,1790733600,1790820000,1790906400,1791165600,1791252000,1791338400,1791424800,1791511200,1791770400,1791856800,1791943200,1792029600,1792116000,1792375200,1792461600,1792548000,1792634400,1792720800,1792980000,1793066400,1793152800,1793239200,1793325600,1793584800,1793671200,1793757600,1793844000,1793930400,1794189600,1794276000,1794362400,1794448800,1794535200,1794794400,1794880800,1794967200,1795053600,1795140000,1795399200,1795572000,1795658400,1795744800,1796004000,1796090400,1796176800,1796263200,1796349600,1796608800,1796695200,1796781600,1796868000,1796954400,1797213600,1797300000,1797386400,1797472800,1797559200,1797818400`;
 const R={
@@ -399,13 +401,15 @@ const HR={},t1=T1.split(',').map(Number);for(const s in R1){const a=R1[s].map(x=
 const DB={},ts=T.split(',').map(Number);
 const ALL={...R,...R3,...R2};for(const s in ALL){const a=ALL[s].map(x=>x.split(',').map(Number)),n=a[3].length;DB[s]=ts.slice(-n).map((t,i)=>({t,o:a[0][i],h:a[1][i],l:a[2][i],c:a[3][i],v:a[4][i]*(/^VN(INDEX|30)$/.test(s)?1e6:1e3)}))}
 const mine={};
-let live={};
+let live={},NM={};
 let S={sym:'VN30F1M',tf:'D',box:0,zn:1,ma:1,...store.get('ui2',{}),fi:0};if(!DB[S.sym])S.sym='VN30F1M';
 let draws=store.get('draws',{}),tool='',bars,an,from=0,to=0,cur=null,tmp=null,undo=[];
 const dg=x=>x>=500?1:2,nf=(x,d=dg(x))=>x.toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});
 const vf=v=>v>=1e9?nf(v/1e9,2)+' tỷ':v>=1e6?nf(v/1e6,1)+' tr':nf(v/1e3,0)+'K';
 const dt=(t,y)=>{const d=new Date(t*1e3);return String(d.getUTCDate()).padStart(2,'0')+'/'+String(d.getUTCMonth()+1).padStart(2,'0')+(y?'/'+d.getUTCFullYear():'')};
 const TY={acc:'Vùng gom hàng',reacc:'Vùng gom hàng',dis:'Vùng xả hàng',redis:'Vùng xả hàng','after-down':'Vùng đi ngang','after-up':'Vùng đi ngang'};
+/* giờ Việt Nam */
+const vn=()=>new Date(Date.now()+252e5),inHours=()=>{const d=vn(),m=d.getUTCHours()*60+d.getUTCMinutes(),w=d.getUTCDay();return w>0&&w<6&&m>=535&&m<=905},inDay=b=>{const d=vn();return inHours()&&d.getUTCHours()*60+d.getUTCMinutes()<890&&dt(b.at(-1).t,1)===dt(Date.now()/1e3+25200,1)};
 /* trạng thái */
 function verdict(b,a){const r=a.ranges.at(-1),x=b.at(-1).c;if(!r)return{k:'',h:'Chưa có vùng rõ ràng',s:'Chưa rõ',p:'Giá chưa đi ngang đủ lâu để khoanh vùng trên khung này.'};
  const lo=nf(r.lo),hi=nf(r.hi);
@@ -418,7 +422,7 @@ function verdict(b,a){const r=a.ranges.at(-1),x=b.at(-1).c;if(!r)return{k:'',h:'
 /* thông tin cơ bản */
 const mid=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
 const IDX=()=>/^VN(INDEX|30|30F1M)$/.test(S.sym);
-function fund(){const f=FUND[S.sym],e=$('fi'),idx=/^VN(INDEX|30|30F1M)$/.test(S.sym);e.hidden=idx||!S.fi;$('cn').textContent=idx?NAME[S.sym]:f?`${f.name} · HOSE · ${f.ind}`:'Cổ phiếu';if(idx)return;
+function fund(){const f=FUND[S.sym],e=$('fi'),idx=/^VN(INDEX|30|30F1M)$/.test(S.sym);e.hidden=idx||!S.fi;$('cn').textContent=idx?NAME[S.sym]:f?`${f.name} · HOSE · ${f.ind}`:NM[S.sym]?`${NM[S.sym].n} · ${NM[S.sym].f}`:'Cổ phiếu';if(idx)return;
  if(!f){e.innerHTML='<h2>Thông tin cơ bản</h2><p>Chưa có số liệu cơ bản cho mã này.</p>';return}
  const ad=f.pb*f.bv/f.pe*1000,eps=Math.abs(ad/f.eps-1)<.03?f.eps:Math.round(ad/10)*10,c=(a,b)=>b===null||b===undefined?'':`<div><dt>${a}</dt><dd>${b}</dd></div>`,P=(x,d=1)=>x===null?null:nf(x,d)+'%';
  const his=(n,a,now,d)=>{if(!a||a.length<6)return'';const m=mid(a),q=(now/m-1)*100;return`<div class="h5"><b>${n} 5 năm: ${Math.abs(q)<1?'đang ngang mức giữa':'đang '+(q<0?'thấp hơn ':'cao hơn ')+nf(Math.abs(q),0)+'%'}</b>Mức giữa ${nf(m,d)}, thấp ${nf(Math.min(...a),d)}, cao ${nf(Math.max(...a),d)}</div>`};
@@ -441,7 +445,7 @@ function fixed(k,b,a){const z=zones(b,a),e=eff(k),x=b.at(-1).c;if(!e||!(e.b||e.s
 const ST={buy:'Giá đang ở vùng tiềm năng',sell:'Giá đang ở vùng rủi ro',wait:'Giá đang ở giữa, chờ về vùng tiềm năng',none:'Chưa có vùng tiềm năng, chờ giá ngừng giảm',broken:'Giá đã thủng vùng tiềm năng',over:'Giá đã vượt vùng rủi ro'},SH={buy:'Ở vùng tiềm năng',sell:'Ở vùng rủi ro',wait:'Chờ về vùng tiềm năng',none:'Chưa có vùng tiềm năng',broken:'Thủng vùng tiềm năng',over:'Vượt vùng rủi ro'};let Z;
 function load(keep){if(S.tf==='H'&&!HR[S.sym])S.tf='D';bars=S.tf==='W'?weekly(DB[S.sym]):S.tf==='H'?HR[S.sym]:DB[S.sym];an=analyze(bars);Z=fixed(key(),bars,an);if(!keep)fit();store.set('ui2',S);
  const b=bars.at(-1),p=bars.at(-2),v=verdict(bars,an);$('nm').textContent=S.sym;readout(null);
- $('nt').textContent=(live[S.sym]?'Dữ liệu vừa tải':'Dữ liệu')+` đến hết phiên ${dt(DB[S.sym].at(-1).t,1)}. ${S.tf==='H'?'Mỗi nến là 1 giờ giao dịch, các vùng tính riêng cho khung này. ':''}Kéo để xem quá khứ, lăn chuột hoặc chụm hai ngón để phóng.`;
+ $('nt').textContent=(live[S.sym]?`Giá lấy lúc ${live[S.sym]}. ${inDay(DB[S.sym])?'Phiên hôm nay chưa kết thúc, nến cuối và các vùng còn thay đổi. ':`Phiên gần nhất ${dt(DB[S.sym].at(-1).t,1)}. `}`:`Dữ liệu đến hết phiên ${dt(DB[S.sym].at(-1).t,1)}. `)+`${S.tf==='H'?'Mỗi nến là 1 giờ giao dịch, các vùng tính riêng cho khung này. ':''}Kéo để xem quá khứ, lăn chuột hoặc chụm hai ngón để phóng.`;
  $('tfs').innerHTML=[['H','1H'],['D','Ngày'],['W','Tuần']].map(x=>`<button class="b" data-tf="${x[0]}" ${x[0]==='H'&&!HR[S.sym]?'disabled':''} aria-pressed="${S.tf===x[0]}">${x[1]}</button>`).join('');
  $('tgs').innerHTML=[['zn','Vùng tiềm năng / rủi ro'],['ma','Đường trung bình giá'],['box','Vùng gom / xả hàng'],...(IDX()?[]:[['fi','Chỉ số cơ bản']])].map(x=>`<button class="b" data-g="${x[0]}" aria-pressed="${!!S[x[0]]}">${x[1]}</button>`).join('')+(owner?`<button class="b" data-g="ed" aria-pressed="${P}">Chỉnh tay</button>`:'');
  {const e=eff(key());$('cm').hidden=!e?.n;$('cm').textContent=e?.n?'Nhận xét: '+e.n:'';if(e)$('nt').textContent+=` Khung này đã được chủ trang chỉnh tay${e.t?' ngày '+dt(e.t/1e3+25200,1):''}.`}
@@ -557,7 +561,7 @@ function account(){const m=owner||acc?.key&&KEYS.includes(acc.key),d=left();$('h
  $('ad').textContent=owner?'Vào Biểu đồ, bấm Chỉnh tay để sửa vùng của từng mã. Mã nào không sửa thì trang dùng kết quả máy tính.':m?'Tài khoản thành viên chính thức đang hoạt động trên trình duyệt này.':d?'Bạn đang xem đủ danh sách cổ phiếu tiềm năng. Muốn dùng tiếp sau thời gian này, hãy chọn Thành viên chính thức.':acc?.start?'Chọn Thành viên chính thức để tiếp tục xem đủ danh sách.':'Dùng thử miễn phí 15 ngày hoặc trở thành thành viên chính thức để xem đủ danh sách cổ phiếu tiềm năng.';
  $('af').hidden=$('kh').hidden=!!m;if(m)$('ab').hidden=true;if(acc?.start){$('g1').disabled=true;$('g2').checked=true}pick();
  if(acc&&!$('an').value){$('an').value=acc.name||'';$('ap').value=acc.phone||''}
- if(locked(S.sym)){S.sym='VN30F1M';load()}screen()}
+ screen()}
 function pick(){$('as').textContent=$('g2').checked?'Đăng ký thành viên':'Bắt đầu dùng thử'}
 $('af').onchange=pick;
 act('af',()=>{const name=$('an').value.trim().replace(/\s+/g,' '),phone=$('ap').value.replace(/[\s.-]/g,'').replace(/^\+?84/,'0');
@@ -583,7 +587,7 @@ function screen(){const O=['buy','wait','sell','over','broken','none'];
  $('th').innerHTML=HD.map(h=>`<th><button data-h="${h[0]}" aria-pressed="${so[0]===h[0]}">${h[1]}</button></th>`).join('');
  const k=PICK.length-l.length;$('lk').hidden=!k;$('lt').textContent=`Còn ${k} mã nữa, đăng ký tài khoản để xem`;$('bd').innerHTML=l.map(x=>`<tr data-s="${x.s}"><td><button>${x.s}</button></td><td>${nf(x.c)}</td><td class="${x.g>0?'up':x.g<0?'dn':''}">${x.g>0?'+':''}${nf(x.g,2)}%</td><td><span class="pill ${x.z.s}">${SH[x.z.s]}</span></td></tr>`).join('')}
 $('th').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.h;so=so[0]===k?[k,-so[1]]:[k,k==='s'||k==='st'?1:-1];screen()};
-$('bd').onclick=async e=>{const t=e.target.closest('[data-s]');if(!t)return;const s=t.dataset.s;if(DB[s]||await fresh(s)){S.sym=s;load();go('bieudo')}};
+$('bd').onclick=async e=>{const t=e.target.closest('[data-s]');if(!t)return;const s=t.dataset.s;if(DB[s]||await fresh(s)){S.sym=s;load();go('bieudo');if(canLive)beat()}};
 
 /* trang chủ */
 const dirs=[['Đang ở vùng tiềm năng',['buy']],['Chờ về vùng tiềm năng',['wait']],['Đang ở vùng rủi ro',['sell','over']],['Chưa có vùng tiềm năng',['none','broken']]],pg={};
@@ -596,8 +600,8 @@ function homeDraw(){const ok=PICK.filter(s=>!locked(s)),I=ok.map(info).sort((a,b
  $('g1x').innerHTML=dirs.map(d=>[d[0],I.filter(x=>d[1].includes(x.z.s))]).filter(d=>d[1].length).map(d=>group(...d)).join('');
  $('g2x').innerHTML=group('Thị trường chung',['VNINDEX','VN30','VN30F1M'].map(info))+group('Cổ phiếu theo dõi',['FPT','HPG','VHM',...Object.keys(R3)].map(info));
  $('hl').hidden=ok.length===PICK.length;$('hk').textContent=`Còn ${PICK.length-ok.length} mã tiềm năng, đăng ký tài khoản để xem`;
- const x=info('VNINDEX');$('v0').textContent=`VNINDEX, hết phiên ${dt(x.b.at(-1).t,1)}`;$('v1').textContent=x.v.h;
- $('v2').textContent=`Đóng cửa ${nf(x.c)} điểm, ${x.g<0?'giảm':'tăng'} ${nf(Math.abs(x.g),2)}%. Khối lượng bằng ${nf(x.k,2)} lần trung bình 20 phiên. ${x.v.p}`;
+ const x=info('VNINDEX');$('v0').textContent=inDay(x.b)?`VNINDEX, lấy lúc ${live.VNINDEX}`:`VNINDEX, hết phiên ${dt(x.b.at(-1).t,1)}`;$('v1').textContent=x.v.h;
+ $('v2').textContent=`${inDay(x.b)?'Đang ở':'Đóng cửa'} ${nf(x.c)} điểm, ${x.g<0?'giảm':'tăng'} ${nf(Math.abs(x.g),2)}%. Khối lượng ${inDay(x.b)?'đến lúc này ':''}bằng ${nf(x.k,2)} lần trung bình 20 phiên. ${x.v.p}`;
  $('ht').textContent=open()?'Xem cổ phiếu tiềm năng':acc?.start?'Trở thành thành viên':'Dùng thử 15 ngày';$('ht').href=open()?'#loc':'#taikhoan';mini(x)}
 function mini(x){const g=$('vs'),W=g.clientWidth,H=230;if(!W)return;const n=W<420?55:90,b=x.b.slice(-n),z=x.z.sell||[x.c,x.c],hz=x.z.sell?'':' visibility="hidden"',av=x.a.vma.slice(-n),lo=Math.min(...b.map(y=>y.l))*.995,hi=Math.max(...b.map(y=>y.h),z[1])*1.003,pw=W-62,bw=pw/(n+6),Y=p=>H*.8-(p-lo)/(hi-lo)*(H*.78),X=i=>(i+.5)*bw,vm=Math.max(...b.map(y=>y.v)),zx=X(n-26);
  g.innerHTML=`<rect${hz} x="${zx}" y="${Y(z[1])}" width="${pw-zx}" height="${Y(z[0])-Y(z[1])}" fill="#d1174a" fill-opacity=".2" stroke="#d1174a"/>`+b.map((y,i)=>{const c=y.c>=y.o?'var(--up)':'var(--dn)',t=Y(Math.max(y.o,y.c)),h=y.v/vm*H*.16;return`<path d="M${X(i)} ${Y(y.h)}V${Y(y.l)}" stroke="${c}"/><rect x="${X(i)-bw*.34}" y="${t}" width="${bw*.68}" height="${Math.max(1,Y(Math.min(y.o,y.c))-t)}" fill="${c}"/><rect x="${X(i)-bw*.34}" y="${H-h}" width="${bw*.68}" height="${h}" fill="${c}" fill-opacity=".5"/>`}).join('')+`<path d="M${av.map((v,i)=>X(i)+' '+(H-v/vm*H*.16)).join('L')}" fill="none" stroke="#f08c00" stroke-width="2.5"/><text${hz} x="${pw-6}" y="${Y(z[1])-7}" text-anchor="end" font-size="13" font-weight="600" fill="var(--dn)" stroke="var(--bg)" stroke-width="5" paint-order="stroke">Vùng rủi ro</text><path d="M0 ${Y(x.c)}H${pw}" stroke="var(--ink)" stroke-dasharray="3 3"/><rect x="${pw}" y="${Y(x.c)-11}" width="62" height="22" fill="var(--ink)"/><text x="${pw+31}" y="${Y(x.c)+4.5}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--bg)">${nf(x.c)}</text>`}
@@ -605,8 +609,7 @@ const VIEWS=['trangchu','bieudo','loc','hoc','taikhoan'];
 function route(){$('fm').innerHTML=$('hm').innerHTML='';const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'trangchu';for(const i of VIEWS)$(i).hidden=i!==v;document.querySelectorAll('header nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0);if(v==='trangchu')homeDraw();if(v==='bieudo')paint()}
 const go=v=>{if(location.hash==='#'+v)route();else location.hash=v};
 async function find(s,m){s=s.toUpperCase().replace(/[^A-Z0-9]/g,'');if(m)m.innerHTML='';if(!s){if(m)m.innerHTML='<b>Nhập mã trước đã, ví dụ FPT.</b>'+codes();return}
- if(locked(s)){if(m)m.innerHTML=`<b>${s} dành cho tài khoản dùng thử và thành viên.</b><div><a class="b go" href="#taikhoan">Dùng thử 15 ngày</a></div>`;else go('taikhoan');return}
- if(DB[s]||await fresh(s)){S.sym=s;load();go('bieudo');return 1}if(m)m.innerHTML=`<b>Trang chưa có dữ liệu mã ${s}. Bấm vào một mã bên dưới để xem:</b>`+codes()}
+ if(m&&!DB[s]&&canLive)m.innerHTML=`<b>Đang tải ${s}...</b>`;if(DB[s]||await fresh(s)){if(m)m.innerHTML='';S.sym=s;load();go('bieudo');if(canLive)beat();return 1}if(m)m.innerHTML=`<b>${canLive?`Không tìm thấy mã ${s}, hoặc mã mới có quá ít phiên. Kiểm tra lại, hoặc chọn một mã bên dưới:`:`Trang chưa có dữ liệu mã ${s}. Bấm vào một mã bên dưới để xem:`}</b>`+codes()}
 const codes=()=>'<div>'+Object.keys(DB).filter(s=>!locked(s)).map(s=>`<button type="button" class="b" data-c="${s}">${s}</button>`).join('')+'</div>';
 const seek=(form,inp,msg)=>{act(form,async()=>{if(await find($(inp).value,$(msg)))$(inp).value=''});$(msg).onclick=e=>{const b=e.target.closest('[data-c]');if(b){$(inp).value='';find(b.dataset.c,$(msg))}}};
 seek('f','sym','fm');seek('hf','hs','hm');
@@ -616,11 +619,37 @@ addEventListener('hashchange',route);document.querySelector('.br').onclick=e=>{e
 
 /* Giá mới: chỉ chạy khi trang nằm trên máy chủ riêng, vì trang trên Claude không gọi ra ngoài được */
 const canLive=/^https?:$/.test(location.protocol)&&!/claude|anthropic/.test(location.hostname);
-async function fresh(s,again){if(!canLive||(live[s]&&!again)||mine[s])return false;const kind=/^VN30F/.test(s)?'derivative':/^(VNINDEX|VN30|HNX|HNXINDEX|UPCOM)$/.test(s)?'index':'stock',n=Math.floor(Date.now()/1e3);
- try{const j=await(await fetch(`https://services.entrade.com.vn/chart-api/v2/ohlcs/${kind}?from=${n-86400*500}&to=${n}&symbol=${encodeURIComponent(s)}&resolution=1D`)).json();if(!(j.t?.length>=40))return false;DB[s]=j.t.map((t,i)=>({t:+t,o:+j.o[i],h:+j.h[i],l:+j.l[i],c:+j.c[i],v:+j.v[i]}));try{const h=await(await fetch(`https://services.entrade.com.vn/chart-api/v2/ohlcs/${kind}?from=${n-86400*60}&to=${n}&symbol=${encodeURIComponent(s)}&resolution=1H`)).json();if(h.t?.length>=40)HR[s]=h.t.map((t,i)=>({t:+t,o:+h.o[i],h:+h.h[i],l:+h.l[i],c:+h.c[i],v:+h.v[i]}))}catch{}live[s]=1;if(S.sym===s)load(again);return true}catch{return false}}
+const SRC=[(s,r,a,b)=>`https://histdatafeed.vps.com.vn/tradingview/history?symbol=${s}&resolution=${r==='H'?'60':'1D'}&from=${a}&to=${b}`,(s,r,a,b)=>`https://dchart-api.vndirect.com.vn/dchart/history?resolution=${r==='H'?'60':'D'}&symbol=${s}&from=${a}&to=${b}`];
+async function hist(s,r,days){const n=Math.floor(Date.now()/1e3);for(const u of SRC)try{const j=await(await fetch(u(encodeURIComponent(s),r,n-86400*days,n+86400),{signal:AbortSignal.timeout(9000),cache:'no-store'})).json();if(j.t?.length){const o=j.t.map((t,i)=>({t:+t,o:+j.o[i],h:+j.h[i],l:+j.l[i],c:+j.c[i],v:+j.v[i]})).filter(b=>b.o>0&&b.h>0&&b.l>0&&b.c>0&&b.v>=0);if(o.length)return o}}catch{}return null}
+const dayOf=b=>Math.floor(b.t/86400);
+/* ghép vài phiên mới vào chuỗi cũ; giá phiên cũ bị điều chỉnh (chia cổ tức) thì trả về null để tải lại từ đầu */
+function join(a,b,id){const m=new Map(b.map(x=>[id(x),x])),k=a.slice(0,-1).filter(x=>m.has(id(x))).at(-1);if(!k||Math.abs(k.c/m.get(id(k)).c-1)>.006)return null;const f=id(b[0]);return a.filter(x=>id(x)<f).concat(b)}
+const clock=()=>{const d=vn();return[d.getUTCHours(),d.getUTCMinutes(),d.getUTCSeconds()].map(x=>String(x).padStart(2,'0')).join(':')};
+const full={},wait={};
+function pull(s,deep){return wait[s]??=(async()=>{try{let ok=0;if(DB[s]&&!deep){const b=await hist(s,'D',14),j=b&&join(DB[s],b,dayOf);if(j){DB[s]=j;ok=1}else if(!b)return false}
+  if(!ok){const b=await hist(s,'D',500);if(!b||b.length<30)return false;DB[s]=b;full[s]=1}live[s]=clock();return true}finally{delete wait[s]}})()}
+async function hour(s,deep){if(HR[s]&&!deep){const b=await hist(s,'H',6),j=b&&join(HR[s],b,x=>x.t);if(j){HR[s]=j;return true}if(!b)return false}const b=await hist(s,'H',60);if(!b||b.length<30)return false;HR[s]=b;return true}
+const calm=()=>!drg&&!tmp&&!ps.size;
+function show(s){if(S.sym!==s||!calm())return;const n=bars.length,end=to>=n;load(1);const d=bars.length-n;if(Math.abs(d)>3){fit(span);tools();paint()}else if(d&&end){from+=d;to+=d;paint()}}
+/* mở một mã: tải đủ lịch sử một lần, sau đó chỉ lấy phần mới */
+async function fresh(s){if(!canLive||!/^[A-Z0-9]{3,10}$/.test(s))return false;if(!full[s]&&!await pull(s,1))return false;if(S.sym===s)show(s);hour(s,!HR[s]||HR[s].length<150).then(ok=>ok&&show(s));return true}
+let tk=0;async function beat(){if(tk||document.hidden||$('bieudo').hidden)return;tk=1;const s=S.sym;try{if(!full[s])await fresh(s);else{const a=await pull(s),b=S.tf==='H'&&await hour(s);if(a||b)show(s)}}finally{tk=0}}
+/* danh sách và trang chủ */
+let lk=0,la=0;async function sweep(){if(lk||document.hidden||($('loc').hidden&&$('trangchu').hidden))return;lk=1;la=Date.now();const q=['VNINDEX',...PICK.filter(s=>!locked(s))];try{await Promise.all([1,2,3,4].map(async()=>{for(let s;s=q.shift();)await pull(s)}));screen();if(!$('trangchu').hidden)homeDraw();$('ln').textContent=`Danh sách chọn ngày 22/12/2026. ${live.VNINDEX?`Giá lấy lúc ${live.VNINDEX}, tự cập nhật mỗi phút trong giờ giao dịch.`:'Chưa lấy được giá mới, đang hiện giá đóng cửa 21/12.'}`}finally{lk=0}}
+/* tất cả các mã trên ba sàn */
+let FL='';const FN=[['','Tất cả'],['HOSE','HOSE'],['HNX','HNX'],['UPCOM','UPCoM']],plain=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toUpperCase();
+async function names(){try{const j=await(await fetch('https://api-finfo.vndirect.com.vn/v4/stocks?q=type:stock~status:listed&fields=code,companyName,floor&size=3000')).json();for(const x of j.data)if(/^[A-Z0-9]{3}$/.test(x.code))NM[x.code]={n:String(x.companyName||'').replace(/^Công ty (Cổ phần|TNHH)\s+/i,'').replace(/^Tổng Công ty\s+/i,'').replace(/^Ngân hàng (Thương mại Cổ phần|TMCP)\s+/i,'Ngân hàng '),f:x.floor==='UPCOM'?'UPCoM':x.floor};
+  const k=Object.keys(NM).sort();if(k.length<100)return;NM=Object.fromEntries(k.map(c=>[c,{...NM[c],q:plain(c+' '+NM[c].n)}]));$('dl').innerHTML=k.map(c=>`<option value="${c}">${esc(NM[c].n)}</option>`).join('');$('al').hidden=false;fund()}catch{}}
+function every(){const q=plain($('aq').value.trim()),k=Object.keys(NM).filter(c=>(!FL||NM[c].f.toUpperCase()===FL)&&(!q||NM[c].q.includes(q))).sort((a,b)=>q?b.startsWith(q)-a.startsWith(q)||a.localeCompare(b):a.localeCompare(b));
+ $('as2').innerHTML=FN.map(f=>`<button type="button" class="b" data-f="${f[0]}" aria-pressed="${FL===f[0]}">${f[1]}</button>`).join('');$('an2').textContent=k.length?`${k.length.toLocaleString('vi-VN')} mã. Bấm vào một mã để mở biểu đồ.`:'Không có mã nào khớp.';$('ag').innerHTML=k.map(c=>`<button type="button" data-c="${c}" title="${esc(NM[c].n)}"><b>${c}</b><span>${esc(NM[c].n)}</span></button>`).join('')}
+$('al').onclick=()=>{const o=$('all').hidden;$('all').hidden=!o;$('al').setAttribute('aria-expanded',o);if(o){every();$('aq').focus({preventScroll:true})}};
+$('aq').oninput=every;$('as2').onclick=e=>{const b=e.target.closest('[data-f]');if(b){FL=b.dataset.f;every()}};
+$('ag').onclick=async e=>{const b=e.target.closest('[data-c]');if(!b)return;$('an2').textContent=`Đang mở ${b.dataset.c}...`;if(await find(b.dataset.c,$('fm'))){$('all').hidden=true;$('al').setAttribute('aria-expanded','false')}else every()};
+function goLive(){if(!canLive)return;names();beat();sweep();let n=0;setInterval(()=>{n++;const h=inHours();if(h||n%30===0)beat();if(h?Date.now()-la>58e3:n%30===0)sweep()},10000);
+ addEventListener('hashchange',()=>{beat();if(Date.now()-la>58e3)sweep()});document.addEventListener('visibilitychange',()=>{if(!document.hidden){beat();if(Date.now()-la>58e3)sweep()}})}
 const ro1=new ResizeObserver(paint);ro1.observe(cv);const ro2=new ResizeObserver(()=>{if(!$('trangchu').hidden)mini(info('VNINDEX'))});ro2.observe($('vs'));
 const mo1=new MutationObserver(paint);mo1.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',paint);
 document.fonts?.ready.then(paint);
 const hot=self.claude?.hot;hot?.snapshot(()=>({sym:$('sym').value,hs:$('hs').value,an:$('an').value,ap:$('ap').value,kc:$('kc').value,k1:$('k1').value,k2:$('k2').value,k3:$('k3').value,k4:$('k4').value}));hot?.ready?.(d=>{for(const k of['sym','hs','an','ap','kc','k1','k2','k3','k4'])if(d?.[k])$(k).value=d[k];calc()});
-load();account();route();edits();document.fonts?.load('600 12px Montserrat').then(()=>{draw();dispatchEvent(new Event('hashchange'))}).catch(()=>{});fresh(S.sym);if(canLive)setInterval(()=>{if(!document.hidden)fresh(S.sym,1)},30000);
+load();account();route();edits();document.fonts?.load('600 12px Montserrat').then(()=>{draw();dispatchEvent(new Event('hashchange'))}).catch(()=>{});goLive();
 }</script></body></html>

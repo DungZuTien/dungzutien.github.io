@@ -1,9 +1,0 @@
-<!DOCTYPE html><html lang="vi"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Thử nguồn giá</title><pre id="o">dang thu
-</pre><script>
-const n=Math.floor(Date.now()/1e3),f=n-86400*12;
-const V='https://histdatafeed.vps.com.vn/tradingview/history?symbol=',B='https://bgapidatafeed.vps.com.vn/',q=(y,r,d)=>`${V}${y}&resolution=${r}&from=${n-86400*d}&to=${n}`;
-const U={hose:B+'getlistckindex/hose',hnx:B+'getlistckindex/hnx',upcom:B+'getlistckindex/upcom',
-fin:'https://api-finfo.vndirect.com.vn/v4/stocks?q=type:stock~status:listed&fields=code,companyName,floor&size=3000',
-v30:q('VN30','1D',500),f1:q('VN30F1M','1D',500),v1h:q('VNINDEX','60',60),f1h:q('VN30F1M','60',60),hnxi:q('HNXINDEX','1D',500),shs:q('SHS','1D',500),bsr:q('BSR','60',60),acv:q('ACV','1D',500),sai:q('ZZZ','1D',500),hpg:q('HPG','1D',12),sab:q('SAB','1D',12),vnd1h:`https://dchart-api.vndirect.com.vn/dchart/history?resolution=60&symbol=CTG&from=${n-86400*60}&to=${n}`,vndidx:`https://dchart-api.vndirect.com.vn/dchart/history?resolution=D&symbol=VN30F1M&from=${n-86400*500}&to=${n}`};
-Promise.all(Object.entries(U).map(async([k,u])=>{let r;try{const x=await fetch(u,{signal:AbortSignal.timeout(12000)});const T=await x.text();r=x.status+' dai '+T.length;try{const j=JSON.parse(T);r+=Array.isArray(j)?' mang '+j.length+' '+JSON.stringify(j.slice(0,6)):j.t?' '+j.s+' nen '+j.t.length+' '+['t','o','h','l','c','v'].map(k=>k+':'+j[k].slice(-6)).join(' '):j.data?' data '+j.data.length+' '+JSON.stringify(j.data.slice(0,2)):' '+T.slice(0,150)}catch{r+=' '+T.slice(0,150)}}catch(e){r='CHAN '+e.message}o.textContent+=`\n[${k}] ${r}\n`})).then(()=>o.textContent+='\nXONG');
-</script></html>
