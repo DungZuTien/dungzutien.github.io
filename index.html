@@ -477,8 +477,8 @@ function val(s,px){const f=FUND[s];if(!f)return null;const D=DB[s],day=Date.pars
  const M=[['P/E',f.pe,f.hpe,1,60],['P/B',f.pb,f.hpb,2,1e9]].map(([n,v,h,d,cap])=>{const now=v>0?v*k:v,all=h||[],a=all.filter(x=>x>0&&x<=cap),o={n,d,now,cut:all.length-a.length};if(!(now>0)||a.length<5)return{...o,why:v===null||v===undefined?'Nguồn không có số liệu này.':!(now>0)?'Công ty đang lỗ nên không tính được.':'Chưa đủ số liệu 5 năm để so.'};const med=mid(a);return{...o,med,lo:Math.min(...a),hi:Math.max(...a),q:(now/med-1)*100,p:c*med/now}});
  const q=M.filter(m=>m.q!==undefined).map(m=>m.q);if(!q.length)return{f,c,m:M,k:''};const t=q.reduce((x,y)=>x+y)/q.length;
  return{f,c,m:M,k:Math.min(...q)<-10&&Math.max(...q)>10?'mix':t<-10?'lo':t>10?'hi':'mid'}}
-let vsym='',keepV=0;
-function worth(s){if(s)vsym=s;else if(keepV)keepV=0;else vsym=IDX()?vsym||'VNM':S.sym;s=vsym;const x=val(s),e=$('vx');ratio([s]);if(canLive&&!DB[s])pull(s,1).then(ok=>ok&&!$('dinhgia').hidden&&vsym===s&&worth(s));
+let vsym='',keepV=0;const vt={};
+function worth(s){if(s)vsym=s;else if(keepV)keepV=0;else vsym=IDX()?vsym||'VNM':S.sym;s=vsym;const x=val(s),e=$('vx');ratio([s]);if(canLive&&Date.now()-(vt[s]||0)>9e3){vt[s]=Date.now();pull(s,!DB[s]).then(ok=>ok&&!$('dinhgia').hidden&&vsym===s&&worth(s))}
  if(!x||!x.c){e.innerHTML=`<h3>${s}</h3><p class="s">${canLive&&rs0[s]!==2?'Đang tải số liệu...':'Chưa có số liệu định giá cho mã này.'}</p>`;return}
  const f=x.f,H={lo:'đang thấp hơn mức quen thuộc 5 năm qua',hi:'đang cao hơn mức quen thuộc 5 năm qua',mid:'đang quanh mức quen thuộc 5 năm qua',mix:'hai cách tính cho kết quả trái nhau','':'chưa đủ số liệu để so 5 năm'}[x.k];
  const T={'P/E':['Giá so với lợi nhuận (P/E)','Giá đang gấp mấy lần lợi nhuận một năm.'],'P/B':['Giá so với giá trị sổ sách (P/B)','Giá đang gấp mấy lần phần vốn của mỗi cổ phiếu.']};
@@ -488,7 +488,7 @@ function worth(s){if(s)vsym=s;else if(keepV)keepV=0;else vsym=IDX()?vsym||'VNM':
  if(f.gr<0&&(x.k==='lo'||x.k==='mix'))nt.push(`Lợi nhuận 4 quý gần nhất giảm ${nf(-f.gr,0)}% so với cùng kỳ. Giá thấp có thể vì công ty đang yếu đi.`);
  if(x.m[0].cut&&x.m[0].q!==undefined)nt.push('Phần P/E đã bỏ các mốc công ty lỗ hoặc lãi quá ít, vì khi đó con số không có ý nghĩa.');
  nt.push('Mức giữa chỉ cho biết trước đây thị trường thường trả giá bao nhiêu. Đây không phải giá mục tiêu, giá có thể không bao giờ về mức đó.');
- e.innerHTML=`<h3>${s}: ${H}</h3><p class="s">${esc(f.name)}${f.ind?' · '+f.ind:''} · Giá ${nf(x.c)}</p><div class="vg">${x.m.map(bx).join('')}</div><div class="vn">${nt.map(t=>`<p>${t}</p>`).join('')}</div><div class="va"><button type="button" class="b go" data-v="${s}">Xem biểu đồ ${s}</button></div><p class="nt">P/E, P/B từ VNDIRECT ngày ${dmy(f.d||RD)}, tính lại theo giá đang hiện. Mức 5 năm lấy từ các mốc cuối mỗi nửa năm, 12/2021 – 06/2026. Giá tính bằng nghìn đồng. Tham khảo, không phải khuyến nghị.</p>`}
+ e.innerHTML=`<h3>${s}: ${H}</h3><p class="s">${esc(f.name)}${f.ind?' · '+f.ind:''} · Giá ${nf(x.c)}${live[s]?`, lấy lúc ${live[s]}`:', đóng cửa 21/12'}</p><div class="vg">${x.m.map(bx).join('')}</div><div class="vn">${nt.map(t=>`<p>${t}</p>`).join('')}</div><div class="va"><button type="button" class="b go" data-v="${s}">Xem biểu đồ ${s}</button></div><p class="nt">P/E, P/B từ VNDIRECT ngày ${dmy(f.d||RD)}, tính lại theo giá đang hiện. Mức 5 năm lấy từ các mốc cuối mỗi nửa năm, 12/2021 – 06/2026. Giá tính bằng nghìn đồng. Tham khảo, không phải khuyến nghị.</p>`}
 /* lấy chỉ số mới cho mã bất kỳ; mỗi mã một lần mỗi lượt mở trang */
 const RC={MARKETCAP:['mc',1e-9],PRICE_TO_EARNINGS:['pe',1],PRICE_TO_BOOK:['pb',1],DIVIDEND_YIELD:['dy',100],BVPS_CR:['bv',1e-3],ROAE_TR_AVG5Q:['roe',100],ROAA_TR_AVG5Q:['roa',100],EPS_TR:['eps',1]},HD10='2021-12-31,2022-06-30,2022-12-30,2023-06-30,2023-12-29,2024-06-28,2024-12-31,2025-06-30,2025-12-31,2026-06-30';
 async function ratio(l){if(!canLive)return;l=l.filter(s=>!rs0[s]&&/^[A-Z0-9]{3}$/.test(s));if(!l.length)return;l.forEach(s=>rs0[s]=1);const A='https://api-finfo.vndirect.com.vn/v4/ratios',get=async u=>{const r=await fetch(A+u,{signal:AbortSignal.timeout(12000)});if(!r.ok)throw 0;return(await r.json()).data||[]};
@@ -749,7 +749,7 @@ async function names(){try{const j=await(await fetch('https://api-finfo.vndirect
 const match=v=>{const q=plain(v.trim());if(!q)return[];return Object.keys(NM).filter(c=>NM[c].q.includes(q)).sort((a,b)=>(b===q)-(a===q)||b.startsWith(q)-a.startsWith(q)||a.localeCompare(b))};
 /* gợi ý chỉ hiện khi đang gõ */
 for(const id of['sym','hs','vq'])$(id).addEventListener('input',()=>{$('dl').innerHTML=match($(id).value).slice(0,8).map(c=>`<option value="${c}">${esc(NM[c].n)}</option>`).join('')});
-function goLive(){if(!canLive)return;names();beat();sweep();quote();let n=0;setInterval(()=>{n++;const h=inHours();if(h||n%30===0){beat();quote()}if(h?Date.now()-la>58e3:n%30===0)sweep()},10000);
+function goLive(){if(!canLive)return;names();beat();sweep();quote();let n=0;setInterval(()=>{n++;const h=inHours();if(h||n%30===0){beat();quote();if(!$('dinhgia').hidden&&!document.hidden)worth(vsym)}if(h?Date.now()-la>58e3:n%30===0)sweep()},10000);
  addEventListener('hashchange',()=>{beat();quote();if(Date.now()-la>58e3)sweep()});document.addEventListener('visibilitychange',()=>{if(!document.hidden){beat();quote();if(Date.now()-la>58e3)sweep()}})}
 /* biểu đồ cao vừa đúng phần còn lại của cửa sổ, để thấy cả giá lẫn khối lượng */
 const seat=()=>{const e=document.querySelector('.stage');if($('bieudo').hidden)return;const top=e.getBoundingClientRect().top+scrollY,h=Math.round(Math.max(400,Math.min(860,innerHeight-top-10)));e.style.setProperty('--sh',(P||$('fm').innerHTML?Math.max(h,Math.min(620,innerHeight-90)):h)+'px')};
