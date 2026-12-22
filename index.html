@@ -79,6 +79,9 @@ a.go{color:#04140d}</style>
 #fi details{margin-top:12px;font-size:14.5px;border-top:1px solid var(--line);padding-top:8px}#fi summary{cursor:pointer;font-weight:600;min-height:30px}#fi details p{margin:4px 0 0}#fi small{display:block;margin-top:12px;font-size:13px;color:var(--mute)}
 @media(min-width:680px){.stage:has(#fi:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) clamp(256px,27vw,330px)}#fi{border-left:1px solid var(--ink)}}
 .nt{font-size:13px;color:var(--mute);padding-block:10px 0}
+@media(min-width:680px){.stage .ch{height:var(--sh,640px)}.stage .cw{flex:1 1 0;min-height:0}.cx{min-width:0}.stage #fi{height:var(--sh,640px)}.bar{padding-block:10px 8px}.hd{padding:8px 16px 7px}.hd>div{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap}.hd h1,.hd #px{font-size:22px}.hd p{margin:0}.rg{padding:6px 10px}.rg button{min-height:34px}}
+@media(min-width:680px) and (max-height:760px){.tl button{height:36px}.tl svg{width:19px;height:19px}}
+#sym{width:168px}#sym::placeholder,#hs::placeholder,#kc::placeholder{text-transform:none}
 @media(max-width:679px){#cv{flex:none;height:500px}.cw{flex:none}}
 </style>
 <div class="stage"><div class="ch"><div class="hd"><div><h1 id="nm"></h1><p id="cn"></p></div><strong id="px"></strong></div>
@@ -644,6 +647,9 @@ const match=v=>{const q=plain(v.trim());if(!q)return[];return Object.keys(NM).fi
 for(const id of['sym','hs'])$(id).addEventListener('input',()=>{$('dl').innerHTML=match($(id).value).slice(0,8).map(c=>`<option value="${c}">${esc(NM[c].n)}</option>`).join('')});
 function goLive(){if(!canLive)return;names();beat();sweep();let n=0;setInterval(()=>{n++;const h=inHours();if(h||n%30===0)beat();if(h?Date.now()-la>58e3:n%30===0)sweep()},10000);
  addEventListener('hashchange',()=>{beat();if(Date.now()-la>58e3)sweep()});document.addEventListener('visibilitychange',()=>{if(!document.hidden){beat();if(Date.now()-la>58e3)sweep()}})}
+/* biểu đồ cao vừa đúng phần còn lại của cửa sổ, để thấy cả giá lẫn khối lượng */
+const seat=()=>{const e=document.querySelector('.stage');if($('bieudo').hidden)return;const top=e.getBoundingClientRect().top+scrollY,h=Math.round(Math.max(400,Math.min(860,innerHeight-top-10)));e.style.setProperty('--sh',(P||$('fm').innerHTML?Math.max(h,Math.min(620,innerHeight-90)):h)+'px')};
+addEventListener('resize',seat);new ResizeObserver(seat).observe($('bieudo'));
 const ro1=new ResizeObserver(paint);ro1.observe(cv);const ro2=new ResizeObserver(()=>{if(!$('trangchu').hidden)mini(info('VNINDEX'))});ro2.observe($('vs'));
 const mo1=new MutationObserver(paint);mo1.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',paint);
 document.fonts?.ready.then(paint);
