@@ -94,7 +94,7 @@ a.go{color:#04140d}</style>
 <p class="nt" id="nt"></p>
 </main>
 <style>
-#loc .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 40px}#loc p{color:var(--mute);font-size:14px;max-width:78ch;margin-top:8px}
+#lo0{border:1px solid var(--ink);border-radius:8px;padding:16px 18px;margin-top:18px}#lo0[hidden],#lu[hidden]{display:none}#lo0 h3{font-size:18px;font-weight:800}#lo0 h3 small{font-size:13px;font-weight:500;color:var(--mute)}#lf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}#li{height:44px;width:200px;padding:0 12px;border:1px solid var(--ink);border-radius:6px;background:var(--bg);font-size:16px}#ls{font-size:14px;font-weight:600}#lc{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;font-size:14px;color:var(--mute)}#lc .b{color:var(--ink)}#lu{margin-top:14px;padding-top:4px;border-top:1px solid var(--line)}#lu p{margin-bottom:10px}.tt0{font-size:12px;color:var(--mute);font-weight:500}#lm:empty{display:none}#loc .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 40px}#loc p{color:var(--mute);font-size:14px;max-width:78ch;margin-top:8px}
 .scroll{overflow-x:auto;margin-top:20px;border-block:2px solid var(--ink)}#tb{width:100%;min-width:620px;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
 #tb th{padding:0;text-align:right}#tb th:first-child,#tb td:first-child,#tb th:last-child,#tb td:last-child{text-align:left}#tb th button{background:none;border:0;font-size:13px;font-weight:600;min-height:44px;padding:0 10px;color:var(--mute)}#tb th button[aria-pressed=true]{color:var(--ink);text-decoration:underline}
 #lk{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:18px;background:var(--emt)}#lk[hidden]{display:none}#lk b{font-size:18px}a.b{color:var(--ink);display:inline-flex;align-items:center;text-decoration:none}
@@ -102,9 +102,11 @@ a.go{color:#04140d}</style>
 .pill{display:inline-block;padding:3px 10px;border-radius:4px;font-size:13px;font-weight:600;background:var(--soft)}.pill.buy{background:#00a86b;color:#04140d}.pill.sell,.pill.over{background:#d1174a;color:#fff}
 </style>
 <section class="w sec" id="loc"><h2>Cổ phiếu tiềm năng</h2><p>Bấm vào một mã để mở biểu đồ. Bấm tên cột để sắp xếp.</p>
+<div id="lo0" hidden><h3>Thêm mã vào danh sách <small>chỉ chủ trang thấy ô này</small></h3><form id="lf"><input id="li" aria-label="Mã cần thêm" placeholder="Mã hoặc tên" maxlength="40" autocomplete="off" list="dl"><button class="b go">Thêm</button><span id="ls" role="status"></span></form><div id="lc"></div>
+<div id="lu"><p>Mã vừa thêm mới chỉ lưu trên máy này. Để mọi người thấy: tải file về, rồi kéo thả file vào trang GitHub và bấm Commit changes.</p><button type="button" class="b" id="ld">1. Tải file chinh-tay.json</button> <a class="b" href="https://github.com/DungZuTien/dungzutien.github.io/upload/main" target="_blank" rel="noopener">2. Mở trang GitHub</a></div></div>
 <div class="scroll"><table id="tb"><thead><tr id="th"></tr></thead><tbody id="bd"></tbody></table></div>
 <div id="lk" hidden><b id="lt"></b><a class="b go" href="#taikhoan">Đăng ký</a></div>
-<p id="ln">Danh sách chọn ngày 22/12/2026. Giá và các vùng tính theo giá đóng cửa 21/12.</p>
+<p id="lm"></p><p id="ln">Danh sách chọn ngày 22/12/2026. Giá và các vùng tính theo giá đóng cửa 21/12.</p>
 <p>Cách tính vùng: khi giá đi ngang, vùng tiềm năng là một phần tư dưới, vùng rủi ro là một phần tư trên. Khi giá đã vượt lên, vùng tiềm năng là cạnh vừa vượt qua. Khi giá đã rơi xuống thì không có vùng tiềm năng, chỉ có vùng rủi ro ở cạnh vừa thủng. Nếu giá giảm đều mà chưa đi ngang, vùng rủi ro nằm quanh giá trung bình 20 phiên.</p></section>
 <style>
 #danhmuc .ft,#dinhgia .ft{color:var(--mute);font-size:14px;max-width:84ch;margin-top:12px}
@@ -510,7 +512,7 @@ const vl=()=>{const x=store.get('xem',null);return x?.d===today()&&Array.isArray
 const seen=s=>{if(!/^[A-Z0-9]{3}$/.test(s)||/^VN30?$/.test(s))return;store.set('xem',{d:today(),l:[s,...vl().filter(x=>x!==s)].slice(0,30)})};
 let vm=store.get('vm','pb')==='pe'?'pe':'pb';const vt={},pad=(x,d)=>nf(x,d),sg=x=>(x>0?'+':'')+nf(x,0)+'%';
 function worth(){const A=vl(),B=PICK.filter(s=>!locked(s)&&!A.includes(s)).sort();ratio([...A,...B]);
- if(canLive)for(const s of A)if(!DB[s]&&!vt[s]){vt[s]=1;pull(s,1).then(ok=>ok&&!$('dinhgia').hidden&&worth())}
+ if(canLive)for(const s of[...A,...B])if(!DB[s]&&!vt[s]){vt[s]=1;pull(s,1).then(ok=>ok&&!$('dinhgia').hidden&&worth())}
  $('vt').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===vm));
  const row=(s,del)=>{const x=st5(s,vm),y=yr(s),c=px(s)||x?.c,X=del?`<td><button type="button" class="xx" data-x="${s}" aria-label="Bỏ ${s}">×</button></td>`:'<td></td>',nm=`<td><button type="button" class="cd0" data-s="${s}">${s}</button>${x?.k?`<span class="rt mo ${x.k}">${VL[x.k]}</span>`:''}</td><td>${MT[vm][0]}</td>`;
   const l=!x?`<td colspan="5" style="text-align:left;color:var(--mute)">${canLive&&rs0[s]!==2?'Đang tải số liệu...':'Chưa có số liệu'}</td>`:x.q===undefined?`<td><b>${x.now>0?nf(x.now,x.d):'–'}</b></td><td>–</td><td>–</td><td>–</td><td class="c"><span class="rt">${x.why}</span></td>`:`<td><b>${nf(x.now,x.d)}</b></td><td>${nf(x.avg,x.d)}</td><td><b>${nf(x.lo,x.d)} – ${nf(x.hi,x.d)}</b></td><td><b>${sg(x.q)}</b>${x.up===undefined?'':`<small>rẻ hơn ${x.up}% số phiên</small>`}</td><td class="c"><span class="rt ${x.k}">${VL[x.k]}</span></td>`;
@@ -548,11 +550,11 @@ function mine0(){if($('pt').contains(document.activeElement)&&document.activeEle
  $('pt').innerHTML=(L.length?`<div class="tw"><table class="tt"><thead><tr><th>Mã</th><th>Giá vốn</th><th>Số lượng</th><th>Tỷ trọng</th><th>Giá hiện tại</th><th>Lãi/lỗ</th><th>Giá chốt lời</th><th>Giá cắt lỗ</th><th class="c">Tình trạng</th><th></th><th></th></tr></thead><tbody>${L.map(row).join('')}</tbody></table></div>`:C.length?'':'<p class="em" style="border-top:1px solid var(--line)">Chưa có mã nào. Bấm <b>Thêm mã</b> để tạo danh mục riêng của anh/chị.</p>')+(C.length?`<details class="kl"${op?' open':''}><summary>Đã chốt ${C.length} lần</summary><div class="tw"><table class="tt"><thead><tr><th>Mã</th><th>Giá vốn</th><th>Giá bán</th><th>Số lượng</th><th>Lãi/lỗ</th><th>Ngày bán</th><th></th></tr></thead><tbody>${C.map(x=>`<tr><td><b>${x.s}</b></td><td>${nf(x.b)}</td><td><input class="ip" data-i="${I(x)}" data-k="x" aria-label="Giá bán ${x.s}" value="${nf(x.x)}" inputmode="decimal"></td><td>${x.n?nf(x.n,0):'–'}</td><td><b>${gn(pl(x,x.x))}</b></td><td>${dmy(x.d||today())}</td><td><button type="button" class="xx" data-d="${I(x)}" aria-label="Xóa ${x.s}">×</button></td></tr>`).join('')}</tbody></table></div></details>`:'');
  const t=$('pt').querySelector('.tw');if(t)t.scrollLeft=sl}
 const B0=Date.parse(RD)/864e5;
-function board(){mine0();const l=PICK.filter(s=>!locked(s)).sort();ratio(l);
+function board(){mine0();const l=shown().sort();ratio(l);
  const R=l.map(s=>{const b=DB[s],q=BQ[s],c=px(s),e=b.find(x=>Math.floor(x.t/86400)===B0)?.c,r=q?.r||b.at(-2).c;return{s,c,g:(c/r-1)*100,e,f:e?(c/e-1)*100:null,z:fixed(s+'-D',b,analyze(b)),v:st5(s,'pb')}}).filter(x=>x.z.s==='buy');
  $('ds').innerHTML=stat([['Đang ở vùng tiềm năng',R.length+' mã'],['Tăng hôm nay',R.filter(x=>x.g>0).length+' mã'],['Giảm hôm nay',R.filter(x=>x.g<0).length+' mã'],['Trung bình hôm nay',R.length?gn(avg0(R.map(x=>x.g))):'–']]);
  $('dd').innerHTML=R.map(x=>`<tr><td><button type="button" class="cd0" data-s="${x.s}">${x.s}</button></td><td><b>${nf(x.c)}</b></td><td>${gn(x.g)}</td><td>${x.e?nf(x.e):'–'}</td><td>${x.f===null?'–':`<b>${gn(x.f)}</b>`}</td><td class="c">${x.v?.k?`<span class="rt ${x.v.k}">${VL[x.v.k]}</span>`:'–'}</td></tr>`).join('')||'<tr><td colspan="6" style="position:static;color:var(--mute);white-space:normal">Hiện chưa có mã nào ở vùng tiềm năng.</td></tr>';
- const k=PICK.length-l.length;$('dk').hidden=!k;$('dl2').textContent='Đăng ký tài khoản để xem đủ danh mục';
+ const k=hid();$('dk').hidden=!k;$('dl2').textContent='Đăng ký tài khoản để xem đủ danh mục';
  $('dc').textContent=(bt?`Giá lấy lúc ${bt}, tự cập nhật mỗi 10 giây trong giờ giao dịch.`:canLive?'Đang lấy giá mới.':'Giá đóng cửa 21/12/2026.')+' Giá tính bằng nghìn đồng. Lãi/lỗ chưa trừ phí và thuế. Danh sách để tham khảo và theo dõi, không phải lệnh mua bán hay khuyến nghị.'}
 async function quote(){const dm=!$('danhmuc').hidden,dg=!$('dinhgia').hidden;if(!canLive||bk||document.hidden||!(dm||dg))return;const l=[...new Set([...PICK.filter(s=>!locked(s)),...(dm?pf.filter(x=>!x.x).map(x=>x.s):vl())])];bk=1;try{const j=await(await fetch('https://bgapidatafeed.vps.com.vn/getliststockdata/'+l,{signal:AbortSignal.timeout(9000),cache:'no-store'})).json();let ok=0;for(const x of j){const r=+x.r,c=+x.lastPrice||r;if(l.includes(x.sym)&&r>0){BQ[x.sym]={c,r,h:+x.highPrice||0,l:+x.lowPrice||0};ok=1}}if(ok)bt=clock()}catch{}finally{bk=0}if(!$('danhmuc').hidden)board();if(!$('dinhgia').hidden)worth()}
 async function addp(){const v=i=>$('p'+i).value,m=$('pm');let s=v(0).toUpperCase().replace(/[^A-Z0-9]/g,'');const b=inp(v(1)),n=inp(v(2),1),t=inp(v(3)),l=inp(v(4));
@@ -562,12 +564,14 @@ async function addp(){const v=i=>$('p'+i).value,m=$('pm');let s=v(0).toUpperCase
  pf.push({s,b,n,t,l});pfs();for(const i of[0,1,2,3,4])$('p'+i).value='';m.textContent='';$('pf').hidden=true;$('pa').textContent='Thêm mã';document.activeElement?.blur?.();mine0();quote()}
 
 /* chỉnh tay của chủ trang: có bản sửa thì dùng bản sửa, không có thì để máy tính */
-const BAKED=/*EDITS*/{},OWN="8e67bec421c231ee987066121a7c019d35c0143db2cbc980a87e3d8f26b8da5a";let ED={},DR=store.get('dr',{}),owner=false,P=false,edb=null,drg=null;
+const BAKED=/*EDITS*/{},OWN="8e67bec421c231ee987066121a7c019d35c0143db2cbc980a87e3d8f26b8da5a";let ED={},PICK=Object.keys(R2),DR=store.get('dr',{}),owner=false,P=false,edb=null,drg=null;
 const num=v=>typeof v==='number'&&isFinite(v)&&v>0,pair=v=>Array.isArray(v)&&v.length===2&&v.every(num)?[Math.min(...v),Math.max(...v)]:v==='x'?'x':undefined;
 const clean=e=>{if(!e||typeof e!=='object')return null;const o={},b=pair(e.b),q=pair(e.s);if(b)o.b=b;if(q)o.s=q;if(num(e.w)||e.w==='x')o.w=e.w;if(typeof e.n==='string'&&e.n.trim())o.n=e.n.trim().slice(0,400);
  if(Array.isArray(e.d)){const d=e.d.filter(x=>x&&['line','ray','h','v','rect','chan','fib','do','text'].includes(x.k)&&num(x.t1)&&num(x.t2)&&isFinite(x.p1)&&isFinite(x.p2)).slice(0,60).map(x=>({k:x.k,t1:x.t1,p1:+x.p1,t2:x.t2,p2:+x.p2,...(x.k==='chan'&&isFinite(x.q)?{q:+x.q}:{}),...(x.k==='text'?{s:String(x.s||'').slice(0,80)}:{})}));if(d.length)o.d=d}
  if(!Object.keys(o).length)return null;if(num(e.t))o.t=e.t;return o};
-const setAll=m=>{ED={};for(const k in m)if(/^[A-Z0-9]{2,10}-[HDW]$/.test(k)){const c=clean(m[k]);if(c)ED[k]=c}};
+/* mã chủ trang thêm tay vào danh sách, lưu chung với phần chỉnh tay ở khóa DS */
+const cleanDS=d=>{const a=[...new Set(Array.isArray(d?.a)?d.a:[])].filter(s=>/^[A-Z0-9]{3}$/.test(s)&&!R2[s]).slice(0,60);return a.length?{a,t:num(d.t)?d.t:1}:null},more=()=>ED.DS?.a||[],relist=()=>{PICK=[...Object.keys(R2),...more()]},shown=()=>PICK.filter(s=>!locked(s)&&DB[s]),hid=()=>PICK.filter(locked).length;
+const setAll=m=>{ED={};const l=cleanDS(m.DS);if(l)ED.DS=l;relist();for(const k in m)if(/^[A-Z0-9]{2,10}-[HDW]$/.test(k)){const c=clean(m[k]);if(c)ED[k]=c}};
 const key=()=>S.sym+'-'+S.tf,eff=k=>P&&DR[k]||ED[k];
 function fixed(k,b,a){const z=zones(b,a),e=eff(k),x=b.at(-1).c;if(!e||!(e.b||e.s||e.w))return z;const o={...z};
  if(e.b)o.buy=e.b==='x'?null:e.b;if(e.s)o.sell=e.s==='x'?null:e.s;
@@ -708,7 +712,7 @@ for(const[q,m,ip,z]of F2){$(m).onchange=()=>{const v=$(m).value,x=bars.at(-1).c,
  ip.forEach(id=>{$(id).onchange=()=>{const v=ip.map(i=>rd($(i).value)),x=bars.at(-1).c;document.activeElement?.blur?.();if(v.some(n=>!(n>x*.2&&n<x*5))){load(1);$('em').textContent='Giá này lệch quá xa giá hiện tại, kiểm tra lại.';return}set({[q]:ip.length>1?[Math.min(...v),Math.max(...v)]:v[0]})}})}
 $('en').oninput=()=>set({n:$('en').value});$('ed').onsubmit=e=>e.preventDefault();$('ed').onkeydown=e=>{if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();e.target.blur()}};
 const again=()=>{load(1);screen();if(!$('trangchu').hidden)homeDraw()};
-async function put(k,e){if(inC){if(!edb)throw 0;const d=edb.doc('edits/'+k);if(e)await d.set(e);else await d.delete()}if(e)ED[k]=e;else delete ED[k];if(!inC)store.set('ed',ED)}
+async function put(k,e){if(inC){if(!edb)throw 0;const d=edb.doc('edits/'+k);if(e)await d.set(e);else await d.delete()}if(e)ED[k]=e;else delete ED[k];relist();if(!inC)store.set('ed',ED)}
 const busy=async(k,e,ok)=>{$('es').disabled=true;$('em').textContent='Đang lưu...';try{await put(k,e);delete DR[k];store.set('dr',DR);again();$('em').textContent=ok}catch{$('es').disabled=false;$('em').textContent='Chưa lưu được. Thử lại sau ít phút, phần sửa vẫn còn đây.'}};
 const BAD=/khuyến nghị|nên (mua|bán|giữ|nắm|gom|vào|chốt)|(mua|bán|gom|vào) (ngay|mạnh|gấp|thôi)|giá mục tiêu|mục tiêu giá|target|điểm (mua|vào|bán)|múc|xả ngay|chắc chắn (tăng|lãi|lời|thắng)|cam kết|x2|x3|siêu cổ phiếu/iu;
 $('es').onclick=()=>{const k=key(),e=clean({...DR[k],t:Date.now()});const w=[e?.n,...(e?.d||[]).map(d=>d.s)].map(t=>String(t||'').normalize('NFC').match(BAD)?.[0]).find(Boolean);if(w){$('em').textContent=`Chữ "${w}" có thể bị xem là khuyến nghị mua bán chứng khoán. Sửa lại rồi lưu.`;return}if(e&&Z.buy&&num(e.w)&&e.w>=Z.buy[0]){$('em').textContent='Vạch cảnh báo phải nằm dưới vùng tiềm năng.';return}busy(k,e,e?inC?'Đã lưu. Người xem sẽ thấy bản này.':'Đã lưu trên máy này. Tải file rồi đưa lên cạnh index.html để người xem thấy.':'Đã về mặc định của máy.')};
@@ -732,7 +736,7 @@ const act=(id,fn)=>{const f=$(id),b=f.querySelector('button');f.onsubmit=e=>e.pr
 const DAYS=15,FREE=['SAB','VIC','MSB','NT2','VNM','GMD','HDB'],KEYS=["82306f2b2c7326c4d1ca5ca941f76ff7db92a93448213f3a2a949d3e05ae959e", "49e9365aca03def0209593bf3f945ee65d764d6ee3a79e9c860807ea5d8113fb", "8e357d5a03db5dee5536304b5729687170caf17b3d8d3b3a616bd1f80e6d6a3c", "e060d75551274b8b335d1bd37708f855375a0834e16db54e9ff03e8e9353728c", "9b3000baf96d354c2bdb53f541aae23e8696595f4a234e8debbb2e81d50f59d8", "2403c508dea21b179434974b92bce9a77eb93686efae5382645468951a9ab9f1", "127be346a9afa90914719aec3875129de638de6a17090b2fed8d89672928a839", "7f23c71fca9e0c1f4ddc201afb4777ecba8131228b0d9d27ac840ee3bc2ebd44", "8519b75714223d46da872dc87cf5f2471d4e03062590753cde92bacb2b185168", "d353cf4cf85c6b2e30cd2945404c585b871b5978c33581a9c6b360fd76c91075", "0967e445204439f318c7afb455223a9f1ad013e156c58a42939a9186b148322e", "be3f76247112ff0a971fc2e171a0526892d1c1b0b1c466013b1dfe7869009363", "52aae8c9bee3cde3e4b7129a8923fc9d678c0bd10f22e5aa628e067849dc7b84", "718a7b80a676eeb333bdd1e481a7656e7855266644d0892b6d138b9dac1a955b", "0edf793cf1b2c385523d1981bdf299cd70af10f19a74f67c2dbda5660213cc4c", "1f575764a28c000d61a94a26176a97c00de5d3e53a9a691c7f1d250dcca524d7", "aa464bd7ad6cc19cfbc1127898cb20c214e64824467a7f1fd0a4534b3fe7becd", "5013d4f46899f77839611eb3f872bc0819fbcad0e9aa5dfc655d6710f5441a53", "da51b00f1198d515bc34995df1cb7555850fc8c20682fc0ad63232654bc59188", "411c21591937c945ebaea4877d28662ba76b702d5c1f2a4de3161275a38a7549"];
 let acc=store.get('acc',null);
 const left=()=>acc?.start?Math.max(0,Math.ceil((acc.start+DAYS*864e5-Date.now())/864e5)):0,open=()=>owner||!!(acc?.key&&KEYS.includes(acc.key))||left()>0;
-const locked=s=>!!R2[s]&&!mine[s]&&!FREE.includes(s)&&!open();
+const locked=s=>(!!R2[s]||more().includes(s))&&!mine[s]&&!FREE.includes(s)&&!open();
 function account(){const m=owner||acc?.key&&KEYS.includes(acc.key),d=left();$('hc').textContent=owner?'Chủ trang':m?'Thành viên':d?`Dùng thử còn ${d} ngày`:acc?.start?'Hết hạn dùng thử':'Đăng nhập';
  $('ah').textContent=owner?'Bạn là chủ trang':m?`Xin chào ${acc?.name||'thành viên'}`:d?`Dùng thử còn ${d} ngày`:acc?.start?'Đã hết 15 ngày dùng thử':'Đăng nhập / Đăng ký';
  $('ad').textContent=owner?'Vào Biểu đồ, bấm Chỉnh tay để sửa vùng của từng mã. Mã nào không sửa thì trang dùng kết quả máy tính.':m?'Tài khoản thành viên chính thức đang hoạt động trên trình duyệt này.':d?'Bạn đang xem đủ danh sách cổ phiếu tiềm năng. Muốn dùng tiếp sau thời gian này, hãy chọn Thành viên chính thức.':acc?.start?'Chọn Thành viên chính thức để tiếp tục xem đủ danh sách.':'Dùng thử miễn phí 15 ngày hoặc trở thành thành viên chính thức để xem đủ danh sách cổ phiếu tiềm năng.';
@@ -758,12 +762,21 @@ function calc(){const v=i=>Math.max(0,+$('k'+i).value||0),B=v(1)*1e3*v(3),L=v(2)
 for(const i of[1,2,3,4])$('k'+i).oninput=calc;calc();
 
 /* danh sách */
-let so=['st',1];const PICK=Object.keys(R2),HD=[['s','Mã'],['c','Giá'],['g','Thay đổi'],['st','Hiện tại']];
+let so=['st',1];const HD=[['s','Mã'],['c','Giá'],['g','Thay đổi'],['st','Hiện tại']];
+/* chủ trang thêm mã vào danh sách */
+const got={};function adder(){$('lo0').hidden=!owner;const a=more();if(canLive)for(const s of a)if(!DB[s]&&!locked(s)&&!got[s]){got[s]=1;pull(s,1).then(ok=>{if(!ok)return;screen();if(!$('trangchu').hidden)homeDraw();if(!$('danhmuc').hidden)board()})}$('lm').textContent=a.length?`Trong danh sách có ${a.length} mã do chủ trang thêm, còn lại do lọc số liệu.`:'';if(!owner)return;$('lc').innerHTML=a.length?a.map(s=>`<button type="button" class="b" data-rm="${s}" aria-label="Bỏ ${s} khỏi danh sách">${s} ×</button>`).join(''):'<span>Chưa thêm mã nào.</span>';$('lu').hidden=inC}
+async function relay(a,ok){const m=$('ls');m.textContent='Đang lưu...';try{const e=cleanDS({a,t:Date.now()});await put('DS',e);again();m.textContent=ok}catch{m.textContent='Chưa lưu được. Thử lại sau ít phút.'}}
+async function addl(){const n=$('li'),m=$('ls'),raw=n.value.trim();let s=raw.toUpperCase().replace(/[^A-Z0-9]/g,'');if(!raw){m.textContent='Nhập mã trước đã, ví dụ FPT.';return}
+ if(!DB[s]&&!NM[s]&&Object.keys(NM).length){const k=match(raw);if(k.length===1)s=k[0];else if(k.length){m.textContent='Có nhiều công ty khớp: '+k.slice(0,6).join(', ')+'. Gõ đúng mã cần thêm.';return}}
+ if(PICK.includes(s)){m.textContent=`${s} đã có trong danh sách.`;return}if(!/^[A-Z0-9]{3}$/.test(s)){m.textContent=`Không tìm thấy mã ${s}.`;return}
+ if(!DB[s]){m.textContent=`Đang kiểm tra ${s}...`;if(!canLive||!await pull(s,1)){m.textContent=canLive?`Không tìm thấy mã ${s}, hoặc mã có dưới 30 phiên.`:`Trang trên Claude chưa có dữ liệu ${s}. Hãy thêm trên dungzutien.github.io.`;return}}
+ n.value='';relay([...more(),s],`Đã thêm ${s}.`)}
 function screen(){const O=['buy','wait','sell','over','broken','none'];
- const l=PICK.filter(s=>!locked(s)).map(s=>{const b=DB[s],z=fixed(s+'-D',b,analyze(b)),c=b.at(-1).c;return{s,c,z,g:(c/b.at(-2).c-1)*100,st:O.indexOf(z.s)}});
+ const l=shown().map(s=>{const b=DB[s],z=fixed(s+'-D',b,analyze(b)),c=b.at(-1).c;return{s,c,z,g:(c/b.at(-2).c-1)*100,st:O.indexOf(z.s)}});
  l.sort((a,b)=>{const p=a[so[0]],q=b[so[0]];return(typeof p==='string'?p.localeCompare(q):p-q)*so[1]||a.s.localeCompare(b.s)});
  $('th').innerHTML=HD.map(h=>`<th><button data-h="${h[0]}" aria-pressed="${so[0]===h[0]}">${h[1]}</button></th>`).join('');
- const k=PICK.length-l.length;$('lk').hidden=!k;$('lt').textContent=`Còn ${k} mã nữa, đăng ký tài khoản để xem`;$('bd').innerHTML=l.map(x=>`<tr data-s="${x.s}"><td><button>${x.s}</button></td><td>${nf(x.c)}</td><td class="${x.g>0?'up':x.g<0?'dn':''}">${x.g>0?'+':''}${nf(x.g,2)}%</td><td><span class="pill ${x.z.s}">${SH[x.z.s]}</span></td></tr>`).join('')}
+ const k=hid();$('lk').hidden=!k;$('lt').textContent=`Còn ${k} mã nữa, đăng ký tài khoản để xem`;adder();$('bd').innerHTML=l.map(x=>`<tr data-s="${x.s}"><td><button>${x.s}</button>${owner&&more().includes(x.s)?' <small class="tt0">thêm tay</small>':''}</td><td>${nf(x.c)}</td><td class="${x.g>0?'up':x.g<0?'dn':''}">${x.g>0?'+':''}${nf(x.g,2)}%</td><td><span class="pill ${x.z.s}">${SH[x.z.s]}</span></td></tr>`).join('')}
+act('lf',addl);$('lc').onclick=e=>{const b=e.target.closest('[data-rm]');if(b){const s=b.dataset.rm;relay(more().filter(x=>x!==s),`Đã bỏ ${s}.`)}};$('ld').onclick=()=>$('ex').click();
 $('th').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.h;so=so[0]===k?[k,-so[1]]:[k,k==='s'||k==='st'?1:-1];screen()};
 $('bd').onclick=async e=>{const t=e.target.closest('[data-s]');if(!t)return;const s=t.dataset.s;if(DB[s]||await fresh(s)){S.sym=s;seen(s);load();go('bieudo');if(canLive)beat()}};
 
@@ -785,10 +798,10 @@ const say=x=>({buy:'giá đang ở vùng tiềm năng',wait:'giá chưa về vù
 const pct=g=>`<span class="${g>0?'up':g<0?'dn':''}">${g>0?'+':''}${nf(g,2)}%</span>`;
 const card=x=>`<article><span class="pill ${x.z.s}">${SH[x.z.s]}</span><h4>${x.s}: ${say(x)}</h4><dl><div><dt>Giá ${dt(x.b.at(-1).t)}</dt><dd>${nf(x.c)} ${pct(x.g)}</dd></div></dl><button class="b go" data-go="${x.s}">Xem biểu đồ</button></article>`;
 function group(t,l){const n=Math.ceil(l.length/3),p=Math.min(pg[t]||0,n-1);return`<div class="gr"><div class="gh"><h3>${t}</h3>${n>1?`<div><button data-p="${t}" data-d="-1" aria-label="Trang trước" ${p?'':'disabled'}>‹</button>Trang ${p+1}/${n}<button data-p="${t}" data-d="1" aria-label="Trang sau" ${p<n-1?'':'disabled'}>›</button></div>`:''}</div><div class="cd">${l.slice(p*3,p*3+3).map(card).join('')}</div></div>`}
-function homeDraw(){const ok=PICK.filter(s=>!locked(s)),I=ok.map(info).sort((a,b)=>a.s.localeCompare(b.s));
+function homeDraw(){const ok=shown(),I=ok.map(info).sort((a,b)=>a.s.localeCompare(b.s));
  $('g1x').innerHTML=dirs.map(d=>[d[0],I.filter(x=>d[1].includes(x.z.s))]).filter(d=>d[1].length).map(d=>group(...d)).join('');
  $('g2x').innerHTML=group('Thị trường chung',['VNINDEX','VN30','VN30F1M'].map(info))+group('Cổ phiếu theo dõi',['FPT','HPG','VHM',...Object.keys(R3)].map(info));
- $('hl').hidden=ok.length===PICK.length;$('hk').textContent=`Còn ${PICK.length-ok.length} mã tiềm năng, đăng ký tài khoản để xem`;
+ $('hl').hidden=!hid();$('hk').textContent=`Còn ${hid()} mã tiềm năng, đăng ký tài khoản để xem`;
  const x=info('VNINDEX');$('v0').textContent=inDay(x.b)?`VNINDEX, lấy lúc ${live.VNINDEX}`:`VNINDEX, hết phiên ${dt(x.b.at(-1).t,1)}`;$('v1').textContent=x.v.h;
  $('v2').textContent=`${inDay(x.b)?'Đang ở':'Đóng cửa'} ${nf(x.c)} điểm, ${x.g<0?'giảm':'tăng'} ${nf(Math.abs(x.g),2)}%. Khối lượng ${inDay(x.b)?'đến lúc này ':''}bằng ${nf(x.k,2)} lần trung bình 20 phiên. ${x.v.p}`;
  $('ht').textContent=open()?'Xem cổ phiếu tiềm năng':acc?.start?'Trở thành thành viên':'Dùng thử 15 ngày';$('ht').href=open()?'#loc':'#taikhoan';mini(x)}
@@ -834,7 +847,7 @@ async function names(){try{const j=await(await fetch('https://api-finfo.vndirect
   const k=Object.keys(NM).sort();if(k.length<100)return;NM=Object.fromEntries(k.map(c=>[c,{...NM[c],q:plain(c+' '+NM[c].n)}]));fund()}catch{}}
 const match=v=>{const q=plain(v.trim());if(!q)return[];return Object.keys(NM).filter(c=>NM[c].q.includes(q)).sort((a,b)=>(b===q)-(a===q)||b.startsWith(q)-a.startsWith(q)||a.localeCompare(b))};
 /* gợi ý chỉ hiện khi đang gõ */
-for(const id of['sym','hs','vq'])$(id).addEventListener('input',()=>{$('dl').innerHTML=match($(id).value).slice(0,8).map(c=>`<option value="${c}">${esc(NM[c].n)}</option>`).join('')});
+for(const id of['sym','hs','vq','li'])$(id).addEventListener('input',()=>{$('dl').innerHTML=match($(id).value).slice(0,8).map(c=>`<option value="${c}">${esc(NM[c].n)}</option>`).join('')});
 function goLive(){if(!canLive)return;names();beat();sweep();quote();let n=0;setInterval(()=>{n++;const h=inHours();if(h||n%30===0){beat();quote();}if(h?Date.now()-la>58e3:n%30===0)sweep()},10000);
  addEventListener('hashchange',()=>{beat();quote();if(Date.now()-la>58e3)sweep()});document.addEventListener('visibilitychange',()=>{if(!document.hidden){beat();quote();if(Date.now()-la>58e3)sweep()}})}
 /* biểu đồ cao vừa đúng phần còn lại của cửa sổ, để thấy cả giá lẫn khối lượng */
