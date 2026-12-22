@@ -23,6 +23,8 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .br i{font-style:normal;color:#1fc98a}
 #ed{border:1px solid var(--ink);border-radius:8px;padding:16px 18px;margin:0 0 12px}#ed[hidden],#cm[hidden]{display:none}#ed h2{font-size:19px}.eh p{margin:4px 0 12px;font-size:14px;color:var(--mute)}.eg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 22px}#ed fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px;min-width:0}#ed legend{font-weight:700;font-size:14.5px;padding:0;margin-bottom:6px}#ed select,#ed input,#ed textarea{border:1px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);font-size:16px;padding:0 10px;height:44px;width:100%}#ed select{flex:1 1 100%}#ed fieldset label{flex:1 1 0;min-width:0;font-size:13px}#ed input:disabled{opacity:.45}.en{display:block;margin-top:12px;font-size:14px}#ed textarea{height:auto;padding:9px 10px;resize:vertical;display:block;margin-top:4px}.eb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}#em{font-size:14px;font-weight:600}#cm{border-radius:8px;background:var(--emt);padding:12px 16px;margin:0 0 12px;font-size:15px;white-space:pre-line;overflow-wrap:anywhere}@media(max-width:760px){.eg{grid-template-columns:minmax(0,1fr)}}
 #trangchu,#bieudo,#loc,#hoc,#taikhoan{scroll-margin-top:240px}
+#bieudo .bar{position:relative}#ipn{position:absolute;z-index:5;top:calc(100% - 2px);right:0;width:min(460px,100%);margin:0;padding:14px 18px 14px;border:1px solid var(--ink);border-radius:8px;background:var(--bg);box-shadow:0 10px 28px #0003}#ipn[hidden]{display:none}#ipn legend{float:left;width:100%;font-weight:700;font-size:16px;padding:0;margin-bottom:4px}#ipl{clear:both;display:block}#ipn label{display:grid;grid-template-columns:22px 1fr;gap:0 10px;padding:9px 0;border-top:1px solid var(--line);cursor:pointer;font-size:14.5px}#ipn input{width:18px;height:18px;margin:2px 0 0;accent-color:#00a86b}#ipn span{grid-column:2;font-size:13px;color:var(--mute);line-height:1.45}#ipn p{font-size:13px;color:var(--mute);margin:8px 0 0}
+@media(max-width:679px){#ipn{position:static;width:100%;box-shadow:none}#cv{height:calc(510px + var(--sp,0)*100px)}}
 </style></head><body>
 <style>
 header{background:#0b0f0d;color:#fff}header .w{display:flex;align-items:center;gap:8px 28px;flex-wrap:wrap;padding-block:10px}
@@ -56,7 +58,7 @@ a.go{color:#04140d}</style>
 <div class="w sec"><h2>Cách trang này đọc thị trường</h2><div class="mt4"><div><h3>Khối lượng</h3><p>So với trung bình 20 phiên để biết nhịp giá có nhiều người tham gia hay không.</p></div><div><h3>Vùng giá</h3><p>Mỗi mã có vùng rủi ro. Vùng tiềm năng chỉ hiện khi giá không còn rơi.</p></div><div><h3>Vạch cảnh báo</h3><p>Mỗi vùng tiềm năng đi kèm một vạch vàng. Giá xuống dưới vạch đó thì nhận định không còn đúng.</p></div><div><h3>Tiền nhàn rỗi</h3><p>Chỉ dùng số tiền mất đi cũng không ảnh hưởng cuộc sống, và không dồn vào một mã.</p></div></div></div></section>
 <main class="w" id="bieudo">
 <div class="bar"><form id="f"><input id="sym" aria-label="Mã chứng khoán" placeholder="Mã hoặc tên" maxlength="40" autocomplete="off" list="dl"><datalist id="dl"></datalist><button class="b go">Xem</button></form>
-<div id="tfs"></div><div id="tgs"></div></div><div id="fm" class="fm" role="status"></div>
+<div id="tfs"></div><div id="tgs"></div><fieldset id="ipn" hidden><legend>Chọn chỉ báo</legend><div id="ipl"></div><p>Chỉ báo tính từ giá và khối lượng đã qua, chỉ để tham khảo. Hiện tối đa hai khung phụ cùng lúc.</p></fieldset></div><div id="fm" class="fm" role="status"></div>
 <form id="ed" hidden><div class="eh"><h2 id="eh"></h2><p>Kéo vùng màu hoặc vạch vàng ngay trên biểu đồ, hoặc nhập giá bên dưới. Đường vẽ trong lúc này cũng hiện cho người xem.</p></div>
 <div class="eg"><fieldset><legend>Vùng tiềm năng</legend><select id="mb" aria-label="Cách đặt vùng tiềm năng"><option value="">Theo máy</option><option value="m">Sửa tay</option><option value="x">Ẩn</option></select><label>Từ<input id="b0" inputmode="decimal" autocomplete="off"></label><label>Đến<input id="b1" inputmode="decimal" autocomplete="off"></label></fieldset>
 <fieldset><legend>Vùng rủi ro</legend><select id="ms" aria-label="Cách đặt vùng rủi ro"><option value="">Theo máy</option><option value="m">Sửa tay</option><option value="x">Ẩn</option></select><label>Từ<input id="s0" inputmode="decimal" autocomplete="off"></label><label>Đến<input id="s1" inputmode="decimal" autocomplete="off"></label></fieldset>
@@ -394,6 +396,16 @@ function zones(b,a){
   return{mode,buy,sell,stop,s}
 }
 
+/* Chỉ báo: công thức chuẩn, chỗ chưa đủ dữ liệu trả về null */
+function indic(b){const n=b.length,c=b.map(x=>x.c),nul=()=>Array(n).fill(null);
+ const ma=k=>{const o=nul();let t=0;for(let i=0;i<n;i++){t+=c[i];if(i>=k)t-=c[i-k];if(i>=k-1)o[i]=t/k}return o};
+ const ema=(a,k,f=0)=>{const o=nul();let p=null;if(n-f<k)return o;let t=0;for(let i=f;i<f+k;i++)t+=a[i];p=t/k;o[f+k-1]=p;for(let i=f+k;i<n;i++){p+=(a[i]-p)*2/(k+1);o[i]=p}return o};
+ const m20=ma(20),up=nul(),dn=nul();for(let i=19;i<n;i++){let q=0;for(let k=i-19;k<=i;k++)q+=(c[k]-m20[i])**2;const d=2*Math.sqrt(q/20);up[i]=m20[i]+d;dn[i]=m20[i]-d}
+ const rsi=nul();if(n>14){let g=0,l=0;for(let i=1;i<=14;i++){const d=c[i]-c[i-1];d>0?g+=d:l-=d}g/=14;l/=14;const v=()=>g+l?100*g/(g+l):50;rsi[14]=v();for(let i=15;i<n;i++){const d=c[i]-c[i-1];g=(g*13+Math.max(d,0))/14;l=(l*13+Math.max(-d,0))/14;rsi[i]=v()}}
+ const f=ema(c,12),w=ema(c,26),mac=c.map((_,i)=>w[i]===null?null:f[i]-w[i]),sig=ema(mac,9,25),his=mac.map((v,i)=>sig[i]===null?null:v-sig[i]);
+ const tp=b.map(x=>(x.h+x.l+x.c)/3),mfi=nul();for(let i=14;i<n;i++){let p=0,q=0;for(let k=i-13;k<=i;k++){const m=tp[k]*b[k].v;tp[k]>tp[k-1]?p+=m:tp[k]<tp[k-1]?q+=m:0}mfi[i]=p+q?100*p/(p+q):50}
+ return{m20,m200:ma(200),up,dn,rsi,mac,sig,his,mfi}}
+
 </script>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
@@ -404,7 +416,7 @@ const DB={},ts=T.split(',').map(Number);
 const ALL={...R,...R3,...R2};for(const s in ALL){const a=ALL[s].map(x=>x.split(',').map(Number)),n=a[3].length;DB[s]=ts.slice(-n).map((t,i)=>({t,o:a[0][i],h:a[1][i],l:a[2][i],c:a[3][i],v:a[4][i]*(/^VN(INDEX|30)$/.test(s)?1e6:1e3)}))}
 const mine={};
 let live={},NM={};
-let S={sym:'VN30F1M',tf:'D',box:0,zn:1,ma:1,...store.get('ui2',{}),fi:0};if(!DB[S.sym])S.sym='VN30F1M';
+let S={sym:'VN30F1M',tf:'D',box:0,zn:1,ma:1,...store.get('ui2',{}),fi:0,ip:0};if(!DB[S.sym])S.sym='VN30F1M';
 let draws=store.get('draws',{}),tool='',bars,an,from=0,to=0,cur=null,tmp=null,undo=[];
 const dg=x=>x>=500?1:2,nf=(x,d=dg(x))=>x.toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});
 const vf=v=>v>=1e9?nf(v/1e9,2)+' tỷ':v>=1e6?nf(v/1e6,1)+' tr':nf(v/1e3,0)+'K';
@@ -423,6 +435,8 @@ function verdict(b,a){const r=a.ranges.at(-1),x=b.at(-1).c;if(!r)return{k:'',h:'
 
 /* thông tin cơ bản */
 const mid=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+const PAN=['rsi','macd','mfi'],INS=[['m20','Trung bình giá 20 (MA20)','Giá đóng cửa trung bình của 20 nến gần nhất.'],['m200','Trung bình giá 200 (MA200)','Xu hướng dài hạn. Giá nằm trên đường này thường được xem là đang khỏe.'],['bb','Dải Bollinger','Hai biên quanh MA20. Dải hẹp lại là giá ít dao động, mở rộng là giá dao động mạnh.'],['rsi','Sức mạnh giá (RSI 14)','Từ 0 đến 100. Trên 70 là giá đã tăng nóng, dưới 30 là đã giảm sâu. Chưa chắc giá đảo chiều ngay.'],['macd','Đà giá (MACD)','Cột xanh là đà tăng mạnh hơn mức gần đây, cột đỏ là yếu hơn.'],['mfi','Dòng tiền (MFI 14)','Giống RSI nhưng tính cả khối lượng. Trên 80 là tiền vào nóng, dưới 20 là tiền ra mạnh.']];
+const subs=()=>PAN.filter(k=>S.ind?.[k]);let IN;
 const IDX=()=>/^VN(INDEX|30|30F1M)$/.test(S.sym);
 function fund(){const f=FUND[S.sym],e=$('fi'),idx=/^VN(INDEX|30|30F1M)$/.test(S.sym);e.hidden=idx||!S.fi;$('cn').textContent=idx?NAME[S.sym]:f?`${f.name} · HOSE · ${f.ind}`:NM[S.sym]?`${NM[S.sym].n} · ${NM[S.sym].f}`:'Cổ phiếu';if(idx)return;
  if(!f){e.innerHTML='<h2>Thông tin cơ bản</h2><p>Chưa có số liệu cơ bản cho mã này.</p>';return}
@@ -445,12 +459,13 @@ function fixed(k,b,a){const z=zones(b,a),e=eff(k),x=b.at(-1).c;if(!e||!(e.b||e.s
 
 /* tải mã */
 const ST={buy:'Giá đang ở vùng tiềm năng',sell:'Giá đang ở vùng rủi ro',wait:'Giá đang ở giữa, chờ về vùng tiềm năng',none:'Chưa có vùng tiềm năng, chờ giá ngừng giảm',broken:'Giá đã thủng vùng tiềm năng',over:'Giá đã vượt vùng rủi ro'},SH={buy:'Ở vùng tiềm năng',sell:'Ở vùng rủi ro',wait:'Chờ về vùng tiềm năng',none:'Chưa có vùng tiềm năng',broken:'Thủng vùng tiềm năng',over:'Vượt vùng rủi ro'};let Z;
-function load(keep){if(S.tf==='H'&&!HR[S.sym])S.tf='D';bars=S.tf==='W'?weekly(DB[S.sym]):S.tf==='H'?HR[S.sym]:DB[S.sym];an=analyze(bars);Z=fixed(key(),bars,an);if(!keep)fit();store.set('ui2',S);
+function load(keep){if(S.tf==='H'&&!HR[S.sym])S.tf='D';bars=S.tf==='W'?weekly(DB[S.sym]):S.tf==='H'?HR[S.sym]:DB[S.sym];an=analyze(bars);IN=indic(bars);Z=fixed(key(),bars,an);if(!keep)fit();store.set('ui2',S);
  const b=bars.at(-1),p=bars.at(-2),v=verdict(bars,an);$('nm').textContent=S.sym;readout(null);
  $('nt').textContent=(live[S.sym]?`Giá lấy lúc ${live[S.sym]}. ${inDay(DB[S.sym])?'Phiên hôm nay chưa kết thúc, nến cuối và các vùng còn thay đổi. ':`Phiên gần nhất ${dt(DB[S.sym].at(-1).t,1)}. `}`:`Dữ liệu đến hết phiên ${dt(DB[S.sym].at(-1).t,1)}. `)+`${S.tf==='H'?'Mỗi nến là 1 giờ giao dịch, các vùng tính riêng cho khung này. ':''}Kéo để xem quá khứ, lăn chuột hoặc chụm hai ngón để phóng.`;
  $('tfs').innerHTML=[['H','1H'],['D','Ngày'],['W','Tuần']].map(x=>`<button class="b" data-tf="${x[0]}" ${x[0]==='H'&&!HR[S.sym]?'disabled':''} aria-pressed="${S.tf===x[0]}">${x[1]}</button>`).join('');
- $('tgs').innerHTML=[['zn','Vùng tiềm năng / rủi ro'],['ma','Đường trung bình giá'],['box','Vùng gom / xả hàng'],...(IDX()?[]:[['fi','Chỉ số cơ bản']])].map(x=>`<button class="b" data-g="${x[0]}" aria-pressed="${!!S[x[0]]}">${x[1]}</button>`).join('')+(owner?`<button class="b" data-g="ed" aria-pressed="${P}">Chỉnh tay</button>`:'');
+ $('tgs').innerHTML=[['zn','Vùng tiềm năng / rủi ro'],['ma','Đường trung bình giá'],['box','Vùng gom / xả hàng'],['ip','Chỉ báo'],...(IDX()?[]:[['fi','Chỉ số cơ bản']])].map(x=>`<button class="b" data-g="${x[0]}" aria-pressed="${!!S[x[0]]}">${x[1]}</button>`).join('')+(owner?`<button class="b" data-g="ed" aria-pressed="${P}">Chỉnh tay</button>`:'');
  {const e=eff(key());$('cm').hidden=!e?.n;$('cm').textContent=e?.n?'Nhận xét: '+e.n:'';if(e)$('nt').textContent+=` Khung này đã được chủ trang chỉnh tay${e.t?' ngày '+dt(e.t/1e3+25200,1):''}.`}
+ $('ipn').hidden=!S.ip;if(S.ip&&!$('ipl').contains(document.activeElement))$('ipl').innerHTML=INS.map(x=>`<label><input type="checkbox" data-i="${x[0]}" ${S.ind?.[x[0]]?'checked':''}><b>${x[1]}</b><span>${x[2]}</span></label>`).join('');cv.style.setProperty('--sp',subs().length);
  fund();tools();form();draw()}
 const IC={'':'M6 3l12 9-5.5 1L9 19z',line:'M5 19L19 5M5 19h.01M19 5h.01',h:'M3 12h18',rect:'M4 6h16v12H4z',undo:'M9 7L4 12l5 5M4 12h10a5 5 0 010 10',clear:'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',fit:'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'};
 const RG=[['1 tháng',22],['3 tháng',65],['6 tháng',128],['1 năm',247]];
@@ -468,8 +483,8 @@ const col=n=>{pr.hidden=false;pr.style.color=`var(--${n})`;const c=getComputedSt
 function draw(){const W=cv.clientWidth,H=cv.clientHeight,D=Math.min(devicePixelRatio||1,2);if(!W)return;if(cv.width!==W*D||cv.height!==H*D){cv.width=W*D;cv.height=H*D}g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);
  const C={};for(const k of['ink','mute','line','up','dn','emt','pk','soft','bg'])C[k]=col(k);
  const pw=W-AX,bw=pw/(to-from),X=i=>(i-from+.5)*bw,a=Math.max(0,Math.floor(from)),z=Math.min(bars.length-1,Math.ceil(to)),vis=bars.slice(a,z+1);if(!vis.length)return;
- const y0=52,y1=H*.735,v0=H*.795,w1=H-24,v1=w1;
- let lo=Math.min(...vis.map(b=>b.l)),hi=Math.max(...vis.map(b=>b.h));const zs=S.zn&&to>=bars.length-1?[Z.buy,Z.sell].filter(Boolean):[],sp0=hi-lo;for(const q of zs)if(q[1]<hi+sp0*.6&&q[0]>lo-sp0*.6){lo=Math.min(lo,q[0]);hi=Math.max(hi,q[1])}if(zs.length&&Z.stop&&Z.stop>lo-sp0*.6)lo=Math.min(lo,Z.stop);const pad=(hi-lo)*.1;lo-=pad;hi+=pad*1.7;if(drg)[lo,hi]=drg.r;
+ const I=S.ind||{},sb=subs(),ph=sb.length?Math.round(Math.max(66,Math.min(110,H*(sb.length>1?.15:.19)))):0,K=H-ph*sb.length,y0=52+(pw<420?18*((I.m20||I.bb?1:0)+(I.m200?1:0)+(I.bb?1:0)):0),y1=K*(sb.length?.71:.735),v0=K*(sb.length?.785:.795),w1=H-24,v1=K-24;
+ let lo=Math.min(...vis.map(b=>b.l)),hi=Math.max(...vis.map(b=>b.h));if(I.bb)for(let i=a;i<=z;i++)if(IN.up[i]!==null){lo=Math.min(lo,IN.dn[i]);hi=Math.max(hi,IN.up[i])}const zs=S.zn&&to>=bars.length-1?[Z.buy,Z.sell].filter(Boolean):[],sp0=hi-lo;for(const q of zs)if(q[1]<hi+sp0*.6&&q[0]>lo-sp0*.6){lo=Math.min(lo,q[0]);hi=Math.max(hi,q[1])}if(zs.length&&Z.stop&&Z.stop>lo-sp0*.6)lo=Math.min(lo,Z.stop);const pad=(hi-lo)*.1;lo-=pad;hi+=pad*1.7;if(drg)[lo,hi]=drg.r;
  const Y=p=>y1-(p-lo)/(hi-lo)*(y1-y0);M={pw,bw,X,Y,lo,hi,y0,y1,a,z,W,H};
  const f=(s,w=500)=>g.font=`${w} ${s}px Montserrat,sans-serif`,tx=(t,x,y,c,al='left')=>{g.fillStyle=c;g.textAlign=al;g.fillText(t,x,y)};
  g.textBaseline='middle';g.lineWidth=1;f(12);
@@ -492,6 +507,17 @@ function draw(){const W=cv.clientWidth,H=cv.clientHeight,D=Math.min(devicePixelR
  if(zs.length&&Z.stop){const y=Y(Z.stop),x=Math.max(0,X(bars.length-22)),t='Dưới vạch này là nhận định sai';if(y<y1-4){g.strokeStyle='#e0b400';g.lineWidth=1.5;g.setLineDash([6,4]);g.beginPath();g.moveTo(x,y);g.lineTo(pw,y);g.stroke();g.setLineDash([]);g.lineWidth=1;f(12,700);tx(t,pw-5,y+12,'#e0b400','right')}}
  const avg=(n,i)=>{let t=0;for(let k=i-n+1;k<=i;k++)t+=bars[k].c;return t/n};
  if(S.ma)for(const[n,c]of[[10,'#9b7bea'],[50,'#6cb8e6']]){g.strokeStyle=c;g.lineWidth=1.6;g.beginPath();let on=0;for(let i=Math.max(a,n-1);i<=z;i++){const y=Y(avg(n,i));on?g.lineTo(X(i),y):g.moveTo(X(i),y);on=1}g.stroke()}g.lineWidth=1;
+ const path=(q,Yf,c,w=1.6)=>{g.strokeStyle=c;g.lineWidth=w;g.beginPath();let on=0;for(let i=a;i<=z;i++)if(q[i]!==null){on?g.lineTo(X(i),Yf(q[i])):g.moveTo(X(i),Yf(q[i]));on=1}g.stroke();g.lineWidth=1};
+ g.save();g.beginPath();g.rect(0,y0-6,pw,y1-y0+12);g.clip();
+ if(I.bb){g.fillStyle='#7fa7c9';g.globalAlpha=.09;g.beginPath();let f0=1;for(let i=a;i<=z;i++)if(IN.up[i]!==null){f0?g.moveTo(X(i),Y(IN.up[i])):g.lineTo(X(i),Y(IN.up[i]));f0=0}for(let i=z;i>=a;i--)if(IN.dn[i]!==null)g.lineTo(X(i),Y(IN.dn[i]));g.fill();g.globalAlpha=1;path(IN.up,Y,'#8fa9bf',1.2);path(IN.dn,Y,'#8fa9bf',1.2)}
+ if(I.m20||I.bb)path(IN.m20,Y,'#f3c14b');if(I.m200)path(IN.m200,Y,'#ff8fb1',2);g.restore();
+ // khung phụ
+ {const ci=cur?Math.round(cur.x/bw+from-.5):-1,i0=ci>=0&&ci<bars.length?ci:bars.length-1;sb.forEach((k,j)=>{const t=v1+6+j*ph,b=t+ph-6,q0=t+20,osc=k!=='macd',q=osc?IN[k]:IN.mac;let mn=0,mx=100;
+  if(!osc){const w=[];for(let i=a;i<=z;i++)for(const u of[IN.mac[i],IN.sig[i],IN.his[i]])if(u!==null)w.push(Math.abs(u));mx=Math.max(...w,1e-6)*1.08;mn=-mx}
+  const F=v=>b-4-(v-mn)/(mx-mn)*(b-4-q0);g.strokeStyle=C.line;g.beginPath();g.moveTo(0,t-1);g.lineTo(pw,t-1);g.stroke();g.setLineDash([3,4]);for(const v of osc?(k==='rsi'?[30,70]:[20,80]):[0]){g.strokeStyle=C.mute;g.globalAlpha=.55;g.beginPath();g.moveTo(0,F(v));g.lineTo(pw,F(v));g.stroke();g.globalAlpha=1}g.setLineDash([]);
+  if(osc)path(q,F,k==='rsi'?'#b79bff':'#4fc3d9',1.7);else{for(let i=a;i<=z;i++){const v=IN.his[i];if(v===null)continue;g.fillStyle=v>=0?C.up:C.dn;g.globalAlpha=.75;const y=F(v),z0=F(0);g.fillRect(X(i)-cw/2,Math.min(y,z0),cw,Math.max(1,Math.abs(y-z0)))}g.globalAlpha=1;path(IN.mac,F,'#6cb8e6');path(IN.sig,F,'#f3a63b')}
+  f(12.5,600);const v=q[i0],n0=v===null||v===undefined?'chưa đủ dữ liệu':osc?nf(v,1):nf(v,2)+(IN.sig[i0]===null?'':` · tín hiệu ${nf(IN.sig[i0],2)}`),st=v===null||!osc?'':k==='rsi'?(v>70?' · tăng nóng':v<30?' · giảm sâu':''):(v>80?' · tiền vào nóng':v<20?' · tiền ra mạnh':'');
+  tx(({rsi:'RSI 14  ',macd:'MACD  ',mfi:'MFI 14  '})[k]+n0+st,9,t+9,C.ink)})}
  // hình vẽ tay
  const ix=t=>{let i=bars.findIndex(b=>b.t>=t);return i<0?bars.length-1+(t-bars.at(-1).t)/STEP():i};
  for(const d of[...(P?[]:draws[S.sym]||[]),...(eff(key())?.d||[]).map(d=>({...d,o:1}))].filter(d=>d.k==='h'||Math.max(d.t1,d.t2)>=bars[0].t).concat(tmp?[{...tmp,o:P}]:[])){const dc=d.o?'#e0b400':'#2f6bff';const x1=X(ix(d.t1)),x2=X(ix(d.t2)),ya=Y(d.p1),yb=Y(d.p2);g.strokeStyle=dc;g.lineWidth=2;g.beginPath();f(12,600);
@@ -499,7 +525,8 @@ function draw(){const W=cv.clientWidth,H=cv.clientHeight,D=Math.min(devicePixelR
  g.restore();
  {const ci=cur?Math.round(cur.x/bw+from-.5):-1,i=ci>=0&&ci<bars.length?ci:bars.length-1,b=bars[i],c=b.c>=(bars[i-1]?.c??b.o)?C.up:C.dn;f(13,600);let x=10,y=16;const put=(t,k)=>{const w=g.measureText(t).width;if(x+w>pw-4){x=10;y+=18}tx(t,x,y,k);x+=w+5};
   put((HH?new Date(b.t*1e3).getUTCHours()+7+'h ':'')+dt(b.t,1),C.mute);x+=5;for(const[k,v]of[['Mở',b.o],['Cao',b.h],['Thấp',b.l],['Đóng',b.c]]){put(k,C.mute);put(nf(v),c);x+=4}
-  if(S.ma){x=10;y+=18;for(const[n,k]of[[10,'#9b7bea'],[50,'#6cb8e6']])if(i>=n-1){put('MA'+n+' '+nf(avg(n,i)),k);x+=8}}}
+  if(S.ma){x=10;y+=18;for(const[n,k]of[[10,'#9b7bea'],[50,'#6cb8e6']])if(i>=n-1){put('MA'+n+' '+nf(avg(n,i)),k);x+=8}}
+  {const J=[I.m20||I.bb?['MA20',IN.m20[i],'#f3c14b']:0,I.m200?['MA200',IN.m200[i],'#ff8fb1']:0,I.bb&&IN.up[i]!==null?['Bollinger',nf(IN.dn[i])+' – '+nf(IN.up[i]),'#9db6cb']:0].filter(Boolean);if(J.length&&!S.ma){x=10;y+=18}for(const[n,v,k]of J){put(n+' '+(v===null?'chưa đủ dữ liệu':typeof v==='string'?v:nf(v)),k);x+=8}}}
  const tag=(y,t,bg,fg)=>{g.fillStyle=bg;g.fillRect(pw,y-10,AX,20);f(12,600);tx(t,pw+5,y+.5,fg)};
  const L=bars.at(-1);if(L.c>lo&&L.c<hi){const y=Y(L.c);g.setLineDash([3,3]);const k=L.c>=(bars.at(-2)?.c??L.o)?C.up:C.dn;g.strokeStyle=k;g.beginPath();g.moveTo(0,y);g.lineTo(pw,y);g.stroke();g.setLineDash([]);tag(y,nf(L.c),k,'#fff');if(z===bars.length-1)tag(v1-Math.max(10,L.v/vm*(v1-v0)),vf(L.v),k,'#fff')}
  if(cur){const i=Math.round(cur.x/bw+from-.5);if(i>=0&&i<bars.length){g.strokeStyle=C.mute;g.setLineDash([4,3]);g.beginPath();g.moveTo(X(i),y0);g.lineTo(X(i),w1);if(cur.y<y1){g.moveTo(0,cur.y);g.lineTo(pw,cur.y)}g.stroke();g.setLineDash([]);if(cur.y>y0&&cur.y<y1)tag(cur.y,nf(lo+(y1-cur.y)/(y1-y0)*(hi-lo)),C.mute,C.bg);}}}
@@ -549,6 +576,8 @@ async function edits(){if(inC){try{const u=await self.claude?.use?.('user');owne
  if(owner){const l=store.get('ed',null);if(l)setAll(l);account()}again()}
 $('rg').onclick=e=>{const b=e.target.closest('button');if(b){fit(+b.dataset.n);tools();paint()}};
 $('tfs').onclick=e=>{const b=e.target.closest('button');if(b){S.tf=b.dataset.tf;load()}};
+$('ipl').onchange=e=>{const k=e.target.dataset.i;if(!k)return;const o={...S.ind};if(e.target.checked){const on=PAN.filter(x=>o[x]);if(PAN.includes(k)&&on.length>1){const x=on.find(y=>y!==S.ls)||on[0];o[x]=0;const c=$('ipl').querySelector(`[data-i=${x}]`);if(c)c.checked=false}o[k]=1;if(PAN.includes(k))S.ls=k}else o[k]=0;S.ind=o;load(1)};
+const shut=()=>{if(S.ip){S.ip=0;load(1)}};document.addEventListener('pointerdown',e=>{if(S.ip&&innerWidth>679&&!e.target.closest('#ipn,[data-g=ip]'))shut()});document.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
 $('tgs').onclick=e=>{const b=e.target.closest('button');if(b){const k=b.dataset.g;if(k==='ed'){P=!P;tool='';if(P)S.zn=1;cv.style.touchAction=P?'none':'';load(1);return}S[k]=S[k]?0:1;load(1);if(k==='fi'&&S.fi&&innerWidth<680)$('fi').scrollIntoView({behavior:'smooth',block:'start'})}};
 
 
