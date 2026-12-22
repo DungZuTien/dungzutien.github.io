@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="vi"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Thử nguồn giá</title><pre id="o">dang thu
+</pre><script>
+const n=Math.floor(Date.now()/1e3),f=n-86400*12;
+const U={
+entrade:`https://services.entrade.com.vn/chart-api/v2/ohlcs/stock?from=${f}&to=${n}&symbol=CTG&resolution=1D`,
+dnse:`https://api.dnse.com.vn/chart-api/v2/ohlcs/stock?from=${f}&to=${n}&symbol=CTG&resolution=1D`,
+vndchart:`https://dchart-api.vndirect.com.vn/dchart/history?resolution=D&symbol=CTG&from=${f}&to=${n}`,
+vndfinfo:`https://api-finfo.vndirect.com.vn/v4/stock_prices?sort=date&q=code:CTG&size=2`,
+vpshist:`https://histdatafeed.vps.com.vn/tradingview/history?symbol=CTG&resolution=1D&from=${f}&to=${n}`,
+vpshist60:`https://histdatafeed.vps.com.vn/tradingview/history?symbol=CTG&resolution=60&from=${f}&to=${n}`,
+vpsidx:`https://histdatafeed.vps.com.vn/tradingview/history?symbol=VNINDEX&resolution=1D&from=${f}&to=${n}`,
+vpsf1m:`https://histdatafeed.vps.com.vn/tradingview/history?symbol=VN30F1M&resolution=1D&from=${f}&to=${n}`,
+vpsboard:`https://bgapidatafeed.vps.com.vn/getliststockdata/CTG,HPG`,
+ssi:`https://iboard-query.ssi.com.vn/stock/CTG`,
+ssichart:`https://iboard-api.ssi.com.vn/statistics/charts/history?resolution=1D&symbol=CTG&from=${f}&to=${n}`,
+tcbs:`https://apipubaws.tcbs.com.vn/stock-insight/v2/stock/bars-long-term?ticker=CTG&type=stock&resolution=D&to=${n}&countBack=5`,
+kbs:`https://kbbuddywts.kbsec.com.vn/iis-server/investment/index/100/stocks`,
+vci:`https://trading.vietcap.com.vn/api/price/symbols/getByGroup?group=VN30`};
+Promise.all(Object.entries(U).map(async([k,u])=>{let r;try{const x=await fetch(u,{signal:AbortSignal.timeout(12000)});r=x.status+' '+(await x.text()).slice(0,420)}catch(e){r='CHAN '+e.message}o.textContent+=`\n[${k}] ${r}\n`})).then(()=>o.textContent+='\nXONG');
+</script></html>
